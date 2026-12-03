@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Base Station Controller – Datasheet</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+    color: #1d2430; font-size: 7.3pt; line-height: 1.26;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page { width: 210mm; height: 297mm; padding: 9mm 10mm 8mm; position: relative; overflow: hidden; }
+
+  /* Header */
+  .hdr { display: flex; justify-content: space-between; align-items: flex-end;
+         border-bottom: 2.2pt solid #0b4a8b; padding-bottom: 2.5mm; }
+  .hdr .model { font-size: 26pt; font-weight: 800; color: #0b4a8b; letter-spacing: .5pt; line-height: 1; }
+  .hdr .sub { font-size: 10.5pt; font-weight: 600; color: #333; margin-top: 1.2mm; }
+  .hdr .right { text-align: right; font-size: 7pt; color: #555; }
+  .hdr .right .tag { display: inline-block; background: #0b4a8b; color: #fff; font-weight: 700;
+         padding: .8mm 2.5mm; font-size: 8pt; letter-spacing: .6pt; margin-bottom: 1.2mm; }
+  .band { background: #eaf1f9; border-left: 3pt solid #f2a900; padding: 1.8mm 3mm; margin: 2.5mm 0 2.5mm;
+          font-size: 8pt; }
+
+  /* Layout */
+  .top { display: grid; grid-template-columns: 66mm 1fr; gap: 4mm; }
+  .photo { border: .6pt solid #c7d2df; padding: 1mm; background: #fff; }
+  .photo img { width: 100%; display: block; }
+  .photo .cap { font-size: 6.3pt; color: #666; text-align: center; margin-top: .8mm; }
+  h2 { font-size: 8.6pt; color: #fff; background: #0b4a8b; margin: 0 0 1.4mm; padding: .9mm 2mm;
+       text-transform: uppercase; letter-spacing: .5pt; }
+  ul.feat { margin: 0; padding-left: 3.6mm; }
+  ul.feat li { margin-bottom: .55mm; }
+  ul.feat b { color: #0b4a8b; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 3mm; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 1.6mm; }
+  td { padding: .4mm 1.4mm; border-bottom: .4pt solid #d5dde7; vertical-align: top; }
+  td:first-child { width: 43%; color: #3b4656; }
+  td:last-child { font-weight: 600; }
+  tr:nth-child(even) td { background: #f5f8fb; }
+  .sect { font-weight: 700; color: #0b4a8b; font-size: 7.6pt; border-bottom: .9pt solid #0b4a8b;
+          padding: .4mm 0 .3mm; margin: 0 0 .4mm; text-transform: uppercase; letter-spacing: .3pt; }
+
+  .diagram { border: .6pt solid #c7d2df; padding: 1.5mm; margin-bottom: 1.6mm; }
+  .note { font-size: 6.4pt; color: #555; }
+  .reg { border: .8pt solid #f2a900; background: #fff8e6; padding: 1.4mm 2mm; font-size: 7pt; margin-bottom: 1.6mm; }
+  .reg b { color: #8a5a00; }
+
+  .ftr { position: absolute; left: 10mm; right: 10mm; bottom: 6mm; border-top: .8pt solid #0b4a8b;
+         padding-top: 1.2mm; display: flex; justify-content: space-between; font-size: 6.3pt; color: #666; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hdr">
+    <div>
+      <div class="model">MSF-BSC</div>
+      <div class="sub">Solar Plant Base Station Controller with Ethernet</div>
+    </div>
+    <div class="right">
+      <div class="tag">PRODUCT DATASHEET</div><br>
+      Hardware: Base station main board<br>
+      Document Rev 1.0 · December 2026
+    </div>
+  </div>
+
+  <div class="band"><b>Application:</b> Plant-level base station for the single-axis tracker system at the
+    <b>Vydexa 10 MW<sub>p</sub> solar PV plant</b>. The MSF-BSC coordinates the MSF101 / MSF102 tracker
+    controllers, acquires site signals through its digital and analog inputs, and connects the tracker
+    network to the plant SCADA over a 10/100 Mbps Ethernet link. It runs from the 24 V DC control supply.</div>
+
+  <div class="top">
+    <div class="photo">
+      <img src="bsc_board.jpg" alt="Base station controller PCB">
+      <div class="cap">MSF-BSC main board (enclosure removed)</div>
+    </div>
+    <div>
+      <h2>Key Features</h2>
+      <ul class="feat">
+        <li><b>24 V DC powered:</b> on-board switch-mode DC/DC regulator with input reverse-polarity protection and bulk filtering</li>
+        <li><b>Ethernet to SCADA:</b> RJ45 10/100BASE-TX port with integrated magnetics and a dedicated hardware TCP/IP Ethernet controller</li>
+        <li><b>Field inputs:</b> opto-isolated digital inputs and analog inputs on pluggable screw terminals</li>
+        <li><b>High-performance MCU:</b> 100-pin 32-bit microcontroller for tracker coordination and data handling</li>
+        <li><b>Accurate timekeeping:</b> real-time clock with CR2032 backup for sun-position calculation and time-stamped logs</li>
+        <li><b>Plant functions:</b> central tracking schedule, plant-wide stow commands (wind, night, maintenance), status collection and alarms</li>
+        <li><b>Local interfaces:</b> USB service port, display connector, AC sensor input and auxiliary 4-pin port</li>
+        <li><b>Diagnostics:</b> Ethernet status LEDs (TXD, RXD, COL, FDX, SPD, LNK), activity LEDs and reset push-button</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols">
+    <!-- LEFT COLUMN -->
+    <div>
+      <div class="sect">Power Supply</div>
+      <table>
+        <tr><td>Input voltage</td><td>24 V DC nominal</td></tr>
+        <tr><td>Regulation</td><td>Switch-mode buck DC/DC + LDO</td></tr>
+        <tr><td>Input protection</td><td>Reverse-polarity diode, bulk &amp; TVS filtering</td></tr>
+        <tr><td>Power terminal</td><td>2-pole screw terminal (P10)</td></tr>
+        <tr><td>RTC backup</td><td>CR2032 lithium coin cell</td></tr>
+      </table>
+
+      <div class="sect">Digital Inputs</div>
+      <table>
+        <tr><td>Type</td><td>Opto-isolated</td></tr>
+        <tr><td>Input level</td><td>24 V DC logic</td></tr>
+        <tr><td>Typical use</td><td>Dry contacts, alarms, pulse sensors (e.g. anemometer)</td></tr>
+        <tr><td>Connection</td><td>Pluggable screw terminals</td></tr>
+      </table>
+
+      <div class="sect">Analog Inputs</div>
+      <table>
+        <tr><td>Signal type</td><td>0 – 10 V DC</td></tr>
+        <tr><td>Resolution</td><td>12-bit</td></tr>
+        <tr><td>Typical use</td><td>Wind direction, irradiance, temperature sensors</td></tr>
+        <tr><td>Connection</td><td>Pluggable screw terminals</td></tr>
+      </table>
+
+      <div class="sect">Environmental &amp; Mechanical</div>
+      <table>
+        <tr><td>Operating temperature</td><td>–20 °C to +70 °C</td></tr>
+        <tr><td>Storage temperature</td><td>–40 °C to +85 °C</td></tr>
+        <tr><td>Humidity</td><td>5 – 95 % RH, non-condensing</td></tr>
+        <tr><td>Installation</td><td>Indoor / control cabinet, IP20 board</td></tr>
+        <tr><td>PCB</td><td>FR-4, 4 × M3 mounting holes</td></tr>
+      </table>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div>
+      <div class="sect">Functional Block Diagram</div>
+      <div class="diagram">
+        <svg viewBox="0 0 330 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="7.2">
+          <defs>
+            <marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 z" fill="#0b4a8b"/></marker>
+          </defs>
+          <g stroke="#0b4a8b" stroke-width="1" fill="#eaf1f9">
+            <rect x="2" y="8" width="62" height="26" rx="2"/>
+            <rect x="2" y="60" width="62" height="26" rx="2"/>
+            <rect x="2" y="112" width="62" height="26" rx="2"/>
+            <rect x="90" y="8" width="66" height="26" rx="2"/>
+            <rect x="130" y="50" width="76" height="52" rx="2" fill="#d4e3f4"/>
+            <rect x="232" y="50" width="44" height="26" rx="2"/>
+            <rect x="290" y="50" width="38" height="26" rx="2"/>
+            <rect x="232" y="112" width="96" height="26" rx="2"/>
+            <rect x="232" y="8" width="96" height="26" rx="2"/>
+          </g>
+          <g fill="#1d2430" text-anchor="middle">
+            <text x="33" y="19" font-weight="bold">24 V DC IN</text><text x="33" y="28">P10 terminal</text>
+            <text x="33" y="71" font-weight="bold">DIGITAL IN</text><text x="33" y="80">opto-isolated</text>
+            <text x="33" y="123" font-weight="bold">ANALOG IN</text><text x="33" y="132">sensors</text>
+            <text x="123" y="19" font-weight="bold">DC/DC</text><text x="123" y="28">regulators</text>
+            <text x="168" y="70" font-weight="bold">32-bit MCU</text><text x="168" y="80">Plant control</text><text x="168" y="90">RTC + CR2032</text>
+            <text x="254" y="61" font-weight="bold">ETH</text><text x="254" y="70">controller</text>
+            <text x="309" y="61" font-weight="bold">RJ45</text><text x="309" y="70">to SCADA</text>
+            <text x="280" y="123" font-weight="bold">LOCAL I/F</text><text x="280" y="132">USB · Display · AC sensor</text>
+            <text x="280" y="19" font-weight="bold">STATUS</text><text x="280" y="28">LEDs · Reset</text>
+          </g>
+          <g stroke="#0b4a8b" stroke-width="1" fill="none" marker-end="url(#a)">
+            <line x1="64" y1="21" x2="88" y2="21"/>
+            <path d="M156,21 L168,21 L168,48"/>
+            <path d="M64,73 L128,73"/>
+            <path d="M64,125 L100,125 L100,92 L128,92"/>
+            <line x1="206" y1="63" x2="230" y2="63"/>
+            <line x1="276" y1="63" x2="288" y2="63"/>
+            <path d="M206,92 L218,92 L218,125 L230,125"/>
+            <path d="M206,56 L218,56 L218,21 L230,21"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="sect">Ethernet Communication</div>
+      <table>
+        <tr><td>Interface</td><td>10/100BASE-TX, auto-negotiation</td></tr>
+        <tr><td>Connector</td><td>RJ45 with integrated magnetics</td></tr>
+        <tr><td>Controller</td><td>Hardwired TCP/IP Ethernet IC</td></tr>
+        <tr><td>Protocol</td><td>Modbus TCP (SCADA link)</td></tr>
+        <tr><td>Status LEDs</td><td>TXD, RXD, COL, FDX, SPD, LNK</td></tr>
+      </table>
+
+      <div class="sect">Local Interfaces</div>
+      <table>
+        <tr><td>USB</td><td>Mini-USB service / configuration port</td></tr>
+        <tr><td>Display</td><td>4-pin JST connector "DISPLAY"</td></tr>
+        <tr><td>AC sensor</td><td>3-pin JST connector "AC SENSOR"</td></tr>
+        <tr><td>Auxiliary port</td><td>4-pin JST connector</td></tr>
+        <tr><td>Programming</td><td>2 × 3 header (P3)</td></tr>
+        <tr><td>Local HMI</td><td>Reset push-button, status LEDs</td></tr>
+      </table>
+
+      <div class="sect">Control &amp; Timing</div>
+      <table>
+        <tr><td>Processor</td><td>32-bit MCU, LQFP-100</td></tr>
+        <tr><td>Timekeeping</td><td>RTC with CR2032 backup cell</td></tr>
+        <tr><td>Plant commands</td><td>Tracking schedule, wind / night / maintenance stow</td></tr>
+      </table>
+
+      <div class="sect">Ordering Information</div>
+      <table>
+        <tr><td>MSF-BSC</td><td>Base station controller, Ethernet, 24 V DC</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="ftr">
+    <span>MSF-BSC Base Station Controller · Datasheet Rev 1.0</span>
+    <span>Specifications are subject to change without notice. Typical values at 25 °C unless stated.</span>
+    <span>Page 1 / 1</span>
+  </div>
+</div>
+</body>
+</html>
