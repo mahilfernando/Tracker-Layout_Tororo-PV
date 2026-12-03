@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MSF102 Solar Tracker Controller – Datasheet</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+    color: #1d2430; font-size: 7.3pt; line-height: 1.26;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page { width: 210mm; height: 297mm; padding: 9mm 10mm 8mm; position: relative; overflow: hidden; }
+
+  /* Header */
+  .hdr { display: flex; justify-content: space-between; align-items: flex-end;
+         border-bottom: 2.2pt solid #0b4a8b; padding-bottom: 2.5mm; }
+  .hdr .model { font-size: 26pt; font-weight: 800; color: #0b4a8b; letter-spacing: .5pt; line-height: 1; }
+  .hdr .sub { font-size: 10.5pt; font-weight: 600; color: #333; margin-top: 1.2mm; }
+  .hdr .right { text-align: right; font-size: 7pt; color: #555; }
+  .hdr .right .tag { display: inline-block; background: #0b4a8b; color: #fff; font-weight: 700;
+         padding: .8mm 2.5mm; font-size: 8pt; letter-spacing: .6pt; margin-bottom: 1.2mm; }
+  .band { background: #eaf1f9; border-left: 3pt solid #f2a900; padding: 1.8mm 3mm; margin: 2.5mm 0 2.5mm;
+          font-size: 8pt; }
+
+  /* Layout */
+  .top { display: block; }
+  .top .photo { width: 128mm; margin: 0 auto 2.5mm; }
+  ul.feat { columns: 2; column-gap: 6mm; }
+  ul.feat li { break-inside: avoid; }
+  .photo { border: .6pt solid #c7d2df; padding: 1mm; background: #fff; }
+  .photo img { width: 100%; display: block; }
+  .photo .cap { font-size: 6.3pt; color: #666; text-align: center; margin-top: .8mm; }
+  h2 { font-size: 8.6pt; color: #fff; background: #0b4a8b; margin: 0 0 1.4mm; padding: .9mm 2mm;
+       text-transform: uppercase; letter-spacing: .5pt; }
+  ul.feat { margin: 0; padding-left: 3.6mm; }
+  ul.feat li { margin-bottom: .55mm; }
+  ul.feat b { color: #0b4a8b; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 3mm; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 1.6mm; }
+  td { padding: .4mm 1.4mm; border-bottom: .4pt solid #d5dde7; vertical-align: top; }
+  td:first-child { width: 43%; color: #3b4656; }
+  td:last-child { font-weight: 600; }
+  tr:nth-child(even) td { background: #f5f8fb; }
+  .sect { font-weight: 700; color: #0b4a8b; font-size: 7.6pt; border-bottom: .9pt solid #0b4a8b;
+          padding: .4mm 0 .3mm; margin: 0 0 .4mm; text-transform: uppercase; letter-spacing: .3pt; }
+
+  .diagram { border: .6pt solid #c7d2df; padding: 1.5mm; margin-bottom: 1.6mm; }
+  .note { font-size: 6.4pt; color: #555; }
+  .reg { border: .8pt solid #f2a900; background: #fff8e6; padding: 1.4mm 2mm; font-size: 7pt; margin-bottom: 1.6mm; }
+  .reg b { color: #8a5a00; }
+
+  .ftr { position: absolute; left: 10mm; right: 10mm; bottom: 6mm; border-top: .8pt solid #0b4a8b;
+         padding-top: 1.2mm; display: flex; justify-content: space-between; font-size: 6.3pt; color: #666; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hdr">
+    <div>
+      <div class="model">MSF102</div>
+      <div class="sub">Single-Axis Solar Tracker Controller with PV Self-Charging</div>
+    </div>
+    <div class="right">
+      <div class="tag">PRODUCT DATASHEET</div><br>
+      Hardware: MSF102 main board<br>
+      Document Rev 1.0 · December 2026
+    </div>
+  </div>
+
+  <div class="band"><b>Application:</b> Row-level drive and control of single-axis trackers at the
+    <b>Vydexa 10 MW<sub>p</sub> solar PV plant</b>. Each MSF102 is self-powered from a dedicated PV module
+    and 25.6 V LiFePO<sub>4</sub> battery, and reports to the plant SCADA over a LoRa wireless network,
+    so no AC power or communication cabling is needed in the array field.</div>
+
+  <div class="top">
+    <div class="photo">
+      <img src="msf102_board.jpg" alt="MSF102 controller PCB">
+      <div class="cap">MSF102 main board (enclosure removed)</div>
+    </div>
+    <div>
+      <h2>Key Features</h2>
+      <ul class="feat">
+        <li><b>Self-powered:</b> on-board MOSFET-bridge PV charge controller for a 25.6 V (8S) LiFePO<sub>4</sub> battery, PV input up to 40 V V<sub>oc</sub> / 0.8 A</li>
+        <li><b>Motor drive:</b> relay-based reversing bridge (4 × power relays) for 24 V DC tracker motors, forward / reverse / stop</li>
+        <li><b>Clean power:</b> input EMI filter (common-mode choke + X capacitor) and dual on-board DC/DC regulators</li>
+        <li><b>Wireless:</b> EBYTE E22-400T22S LoRa module (SX1268), SMA antenna port</li>
+        <li><b>Astronomical tracking:</b> real-time clock with CR2032 backup keeps time and position through battery disconnects</li>
+        <li><b>Plant functions:</b> sun tracking, backtracking, night stow, wind/storm stow on SCADA command, manual and maintenance modes</li>
+        <li><b>Protection:</b> replaceable cartridge fuses on battery and motor circuits, reverse-polarity and reverse-current blocking</li>
+        <li><b>Field service:</b> DIP-switch LoRa mode selection (M0/M1), USB service port, status LEDs, JST plug-in connectors</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols">
+    <!-- LEFT COLUMN -->
+    <div>
+      <div class="sect">PV Input &amp; Charging</div>
+      <table>
+        <tr><td>PV open-circuit voltage</td><td>40 V max (V<sub>oc</sub>)</td></tr>
+        <tr><td>PV input current</td><td>0.8 A max</td></tr>
+        <tr><td>Charger topology</td><td>MOSFET bridge charge stage, CC/CV</td></tr>
+        <tr><td>Charge current</td><td>Up to 0.8 A</td></tr>
+        <tr><td>PV protection</td><td>Reverse-current blocking, EMI filter</td></tr>
+              </table>
+
+      <div class="sect">Battery</div>
+      <table>
+        <tr><td>Chemistry</td><td>LiFePO<sub>4</sub>, 8S</td></tr>
+        <tr><td>Nominal voltage</td><td>25.6 V DC</td></tr>
+        <tr><td>Operating range</td><td>20.0 – 29.2 V DC</td></tr>
+        <tr><td>Charge voltage (CV)</td><td>28.8 V typ. / 29.2 V max</td></tr>
+        <tr><td>Low-voltage protection</td><td>Firmware stow &amp; motor inhibit</td></tr>
+        <tr><td>Battery fuse</td><td>10 A cartridge fuse, 5 × 20 mm</td></tr>
+              </table>
+
+      <div class="sect">Motor Drive</div>
+      <table>
+        <tr><td>Drive type</td><td>Relay reversing bridge, 4 × power relays</td></tr>
+        <tr><td>Motor type</td><td>24 V brushed DC (slew drive / actuator)</td></tr>
+        <tr><td>Continuous motor current</td><td>≤ 8 A (fuse-limited, 10 A)</td></tr>
+        <tr><td>Control</td><td>FWD / REV / stop</td></tr>
+                <tr><td>Protection</td><td>Fused, low-battery motor inhibit</td></tr>
+              </table>
+
+      <div class="sect">Environmental &amp; Mechanical</div>
+      <table>
+        <tr><td>Operating temperature</td><td>–20 °C to +70 °C</td></tr>
+        <tr><td>Storage temperature</td><td>–40 °C to +85 °C</td></tr>
+        <tr><td>Humidity</td><td>5 – 95 % RH, non-condensing</td></tr>
+        <tr><td>Enclosure (system)</td><td>IP65, UV-stabilised</td></tr>
+        <tr><td>PCB</td><td>FR-4, elongated format, M3 mounting holes</td></tr>
+      </table>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div>
+      <div class="sect">Functional Block Diagram</div>
+      <div class="diagram">
+        <svg viewBox="0 0 330 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="7.4">
+          <defs>
+            <marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 z" fill="#0b4a8b"/></marker>
+          </defs>
+          <g stroke="#0b4a8b" stroke-width="1" fill="#eaf1f9">
+            <rect x="2" y="8" width="58" height="26" rx="2"/>
+            <rect x="78" y="8" width="70" height="26" rx="2"/>
+            <rect x="2" y="60" width="58" height="26" rx="2"/>
+            <rect x="78" y="60" width="70" height="26" rx="2"/>
+            <rect x="170" y="44" width="70" height="58" rx="2" fill="#d4e3f4"/>
+            <rect x="262" y="8" width="66" height="26" rx="2"/>
+            <rect x="262" y="60" width="66" height="26" rx="2"/>
+            <rect x="262" y="112" width="66" height="26" rx="2"/>
+            <rect x="78" y="112" width="70" height="26" rx="2"/>
+            <rect x="170" y="8" width="70" height="26" rx="2"/>
+          </g>
+          <g fill="#1d2430" text-anchor="middle">
+            <text x="31" y="19" font-weight="bold">PV MODULE</text><text x="31" y="28">40 V Voc / 0.8 A</text>
+            <text x="113" y="19" font-weight="bold">MOSFET BRIDGE</text><text x="113" y="28">charger, CC / CV</text>
+            <text x="31" y="71" font-weight="bold">BATTERY</text><text x="31" y="80">25.6 V LiFePO₄</text>
+            <text x="113" y="71" font-weight="bold">10 A FUSE</text><text x="113" y="80">+ protection</text>
+            <text x="205" y="68" font-weight="bold">MCU</text><text x="205" y="78">Tracking algorithm</text><text x="205" y="88">RTC + CR2032</text>
+            <text x="205" y="19" font-weight="bold">DC/DC (×2)</text><text x="205" y="28">logic supply</text>
+            <text x="295" y="19" font-weight="bold">LoRa E22</text><text x="295" y="28">SMA antenna</text>
+            <text x="295" y="71" font-weight="bold">RELAY BRIDGE</text><text x="295" y="80">4 × relays</text>
+            <text x="295" y="123" font-weight="bold">24 V MOTOR</text><text x="295" y="132">10 A fused</text>
+            <text x="113" y="123" font-weight="bold">I/O &amp; SERVICE</text><text x="113" y="132">DIP · LEDs · USB</text>
+          </g>
+          <g stroke="#0b4a8b" stroke-width="1" fill="none" marker-end="url(#a)">
+            <line x1="60" y1="21" x2="76" y2="21"/>
+            <path d="M113,34 L113,46 L31,46 L31,58"/>
+            <line x1="60" y1="73" x2="76" y2="73"/>
+            <path d="M148,66 L158,66 L158,21 L168,21"/>
+            <line x1="205" y1="34" x2="205" y2="42"/>
+            <line x1="240" y1="73" x2="260" y2="73"/>
+            <line x1="295" y1="86" x2="295" y2="110"/>
+            <path d="M240,52 L250,52 L250,21 L260,21"/>
+            <path d="M148,125 L205,125 L205,104"/>
+            <path d="M148,80 L162,80 L162,96 L168,96"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="sect">Wireless Communication</div>
+      <table>
+        <tr><td>Technology</td><td>LoRa (Semtech SX1268)</td></tr>
+        <tr><td>Radio module</td><td>EBYTE E22-400T22S</td></tr>
+        <tr><td>Frequency band</td><td>433 MHz (fixed)</td></tr>
+        <tr><td>RF output power</td><td>Configurable, up to 22 dBm</td></tr>
+        <tr><td>Receiver sensitivity</td><td>Down to –147 dBm (lowest air rate)</td></tr>
+        <tr><td>Antenna</td><td>SMA female, 50 Ω, external</td></tr>
+        <tr><td>Network</td><td>Star, to plant LoRa gateway → SCADA</td></tr>
+        <tr><td>Module mode select</td><td>DIP switch (M0 / M1)</td></tr>
+      </table>
+
+      <div class="sect">Control, Timing &amp; Interfaces</div>
+      <table>
+        <tr><td>Tracking mode</td><td>Astronomical, with backtracking</td></tr>
+        <tr><td>Stow modes</td><td>Night, wind / storm, maintenance</td></tr>
+        <tr><td>Timekeeping</td><td>RTC with CR2032 backup cell</td></tr>
+        <tr><td>Logic supply</td><td>Two on-board DC/DC regulators</td></tr>
+        <tr><td>Programming / service</td><td>USB port</td></tr>
+        <tr><td>Auxiliary connectors</td><td>JST sensor / aux I/O ports</td></tr>
+        <tr><td>Local HMI</td><td>Status LEDs</td></tr>
+      </table>
+
+      <div class="sect">Ordering Information</div>
+      <table>
+        <tr><td>MSF102</td><td>Controller, LoRa, 25.6 V system</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="ftr">
+    <span>MSF102 Solar Tracker Controller · Datasheet Rev 1.0</span>
+    <span>Specifications are subject to change without notice. Typical values at 25 °C unless stated.</span>
+    <span>Page 1 / 1</span>
+  </div>
+</div>
+</body>
+</html>
