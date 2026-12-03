@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LoRa Communication Module – Datasheet</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+    color: #1d2430; font-size: 7.3pt; line-height: 1.26;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page { width: 210mm; height: 297mm; padding: 9mm 10mm 8mm; position: relative; overflow: hidden; }
+
+  /* Header */
+  .hdr { display: flex; justify-content: space-between; align-items: flex-end;
+         border-bottom: 2.2pt solid #0b4a8b; padding-bottom: 2.5mm; }
+  .hdr .model { font-size: 26pt; font-weight: 800; color: #0b4a8b; letter-spacing: .5pt; line-height: 1; }
+  .hdr .sub { font-size: 10.5pt; font-weight: 600; color: #333; margin-top: 1.2mm; }
+  .hdr .right { text-align: right; font-size: 7pt; color: #555; }
+  .hdr .right .tag { display: inline-block; background: #0b4a8b; color: #fff; font-weight: 700;
+         padding: .8mm 2.5mm; font-size: 8pt; letter-spacing: .6pt; margin-bottom: 1.2mm; }
+  .band { background: #eaf1f9; border-left: 3pt solid #f2a900; padding: 1.8mm 3mm; margin: 2.5mm 0 2.5mm;
+          font-size: 8pt; }
+
+  /* Layout */
+  .top { display: grid; grid-template-columns: 82mm 1fr; gap: 4mm; }
+  .photo { border: .6pt solid #c7d2df; padding: 1mm; background: #fff; }
+  .photo img { width: 100%; display: block; }
+  .photo .cap { font-size: 6.3pt; color: #666; text-align: center; margin-top: .8mm; }
+  h2 { font-size: 8.6pt; color: #fff; background: #0b4a8b; margin: 0 0 1.4mm; padding: .9mm 2mm;
+       text-transform: uppercase; letter-spacing: .5pt; }
+  ul.feat { margin: 0; padding-left: 3.6mm; }
+  ul.feat li { margin-bottom: .55mm; }
+  ul.feat b { color: #0b4a8b; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 3mm; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 1.6mm; }
+  td { padding: .4mm 1.4mm; border-bottom: .4pt solid #d5dde7; vertical-align: top; }
+  td:first-child { width: 43%; color: #3b4656; }
+  td:last-child { font-weight: 600; }
+  tr:nth-child(even) td { background: #f5f8fb; }
+  .sect { font-weight: 700; color: #0b4a8b; font-size: 7.6pt; border-bottom: .9pt solid #0b4a8b;
+          padding: .4mm 0 .3mm; margin: 0 0 .4mm; text-transform: uppercase; letter-spacing: .3pt; }
+
+  .diagram { border: .6pt solid #c7d2df; padding: 1.5mm; margin-bottom: 1.6mm; }
+  .note { font-size: 6.4pt; color: #555; }
+  .reg { border: .8pt solid #f2a900; background: #fff8e6; padding: 1.4mm 2mm; font-size: 7pt; margin-bottom: 1.6mm; }
+  .reg b { color: #8a5a00; }
+
+  .ftr { position: absolute; left: 10mm; right: 10mm; bottom: 6mm; border-top: .8pt solid #0b4a8b;
+         padding-top: 1.2mm; display: flex; justify-content: space-between; font-size: 6.3pt; color: #666; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hdr">
+    <div>
+      <div class="model">MSF-LRM</div>
+      <div class="sub">LoRa Wireless Communication Module</div>
+    </div>
+    <div class="right">
+      <div class="tag">PRODUCT DATASHEET</div><br>
+      Hardware: LoRa carrier board<br>
+      Document Rev 1.0 · December 2026
+    </div>
+  </div>
+
+  <div class="band"><b>Application:</b> Wireless communication module for the single-axis tracker system at the
+    <b>Vydexa 10 MW<sub>p</sub> solar PV plant</b>. The MSF-LRM provides the long-range radio link between the
+    plant base station and the MSF101 / MSF102 tracker controllers, carrying tracking commands, stow commands
+    and status data across the array field without communication cabling.</div>
+
+  <div class="top">
+    <div class="photo">
+      <img src="lrm_board.jpg" alt="LoRa communication module PCB">
+      <div class="cap">MSF-LRM module (enclosure removed)</div>
+    </div>
+    <div>
+      <h2>Key Features</h2>
+      <ul class="feat">
+        <li><b>Proven radio core:</b> EBYTE E22-400T22S LoRa module based on Semtech SX1268</li>
+        <li><b>Long range:</b> LoRa spread-spectrum modulation with receiver sensitivity down to –147 dBm, for array-wide coverage</li>
+        <li><b>Configurable RF power:</b> up to 22 dBm, set at commissioning to meet the local limit</li>
+        <li><b>Simple serial interface:</b> transparent UART link to the host controller through a single 4-pin locking connector</li>
+        <li><b>On-board power conditioning:</b> local voltage regulator and tantalum bulk capacitor for clean radio supply</li>
+        <li><b>External antenna:</b> SMA female connector, 50 Ω, for site-optimised antenna selection</li>
+        <li><b>Status indication:</b> on-board LEDs for power and data activity</li>
+        <li><b>One module, whole system:</b> same hardware used at the base station and in the tracker controllers, simplifying spares</li>
+        <li><b>Robust mounting:</b> screw-fixed carrier PCB, suitable for enclosure installation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols">
+    <!-- LEFT COLUMN -->
+    <div>
+      <div class="sect">RF Characteristics</div>
+      <table>
+        <tr><td>Radio module</td><td>EBYTE E22-400T22S</td></tr>
+        <tr><td>Transceiver IC</td><td>Semtech SX1268</td></tr>
+        <tr><td>Modulation</td><td>LoRa spread spectrum</td></tr>
+        <tr><td>Frequency band</td><td>433 MHz (fixed)</td></tr>
+        <tr><td>RF output power</td><td>Configurable, up to 22 dBm</td></tr>
+        <tr><td>Receiver sensitivity</td><td>Down to –147 dBm (lowest air rate)</td></tr>
+        <tr><td>Air data rate</td><td>0.3 – 62.5 kbps, configurable</td></tr>
+        <tr><td>Antenna connector</td><td>SMA female, 50 Ω</td></tr>
+      </table>
+
+      <div class="sect">Electrical</div>
+      <table>
+        <tr><td>Supply voltage</td><td>5 V DC from host connector</td></tr>
+        <tr><td>Power conditioning</td><td>On-board regulator + bulk capacitor</td></tr>
+        <tr><td>Logic level</td><td>3.3 V UART</td></tr>
+        <tr><td>Transmit current</td><td>≈ 110 mA at 22 dBm (peak)</td></tr>
+        <tr><td>Receive current</td><td>≈ 12 mA</td></tr>
+      </table>
+
+      <div class="sect">Environmental &amp; Mechanical</div>
+      <table>
+        <tr><td>Operating temperature</td><td>–40 °C to +85 °C (radio module)</td></tr>
+        <tr><td>Storage temperature</td><td>–40 °C to +85 °C</td></tr>
+        <tr><td>Humidity</td><td>10 – 90 % RH, non-condensing</td></tr>
+        <tr><td>Mounting</td><td>Screw-fixed carrier PCB</td></tr>
+        <tr><td>Installation</td><td>Inside host IP65 enclosure</td></tr>
+      </table>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div>
+      <div class="sect">Functional Block Diagram</div>
+      <div class="diagram">
+        <svg viewBox="0 0 330 110" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="7.2">
+          <defs>
+            <marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 z" fill="#0b4a8b"/></marker>
+          </defs>
+          <g stroke="#0b4a8b" stroke-width="1" fill="#eaf1f9">
+            <rect x="2" y="40" width="62" height="30" rx="2"/>
+            <rect x="88" y="6" width="66" height="26" rx="2"/>
+            <rect x="88" y="78" width="66" height="26" rx="2"/>
+            <rect x="178" y="34" width="76" height="42" rx="2" fill="#d4e3f4"/>
+            <rect x="276" y="40" width="52" height="30" rx="2"/>
+          </g>
+          <g fill="#1d2430" text-anchor="middle">
+            <text x="33" y="52" font-weight="bold">HOST</text><text x="33" y="62">4-pin connector</text>
+            <text x="121" y="17" font-weight="bold">REGULATOR</text><text x="121" y="26">+ bulk cap</text>
+            <text x="121" y="89" font-weight="bold">STATUS LEDs</text><text x="121" y="98">power · data</text>
+            <text x="216" y="50" font-weight="bold">E22-400T22S</text><text x="216" y="60">SX1268 LoRa</text><text x="216" y="69">transceiver</text>
+            <text x="302" y="52" font-weight="bold">SMA</text><text x="302" y="62">antenna</text>
+          </g>
+          <g stroke="#0b4a8b" stroke-width="1" fill="none" marker-end="url(#a)">
+            <path d="M64,48 L76,48 L76,19 L86,19"/>
+            <path d="M154,19 L216,19 L216,32"/>
+            <line x1="64" y1="58" x2="176" y2="58"/>
+            <path d="M216,76 L216,91 L156,91"/>
+            <line x1="254" y1="55" x2="274" y2="55"/>
+          </g>
+          <text x="120" y="55" font-size="6.4" fill="#555" text-anchor="middle">UART TXD / RXD</text>
+        </svg>
+      </div>
+
+      <div class="sect">Host Interface</div>
+      <table>
+        <tr><td>Connector</td><td>4-pin JST, locking</td></tr>
+        <tr><td>Pin 1 / 2</td><td>VCC / GND</td></tr>
+        <tr><td>Pin 3 / 4</td><td>TXD / RXD (UART)</td></tr>
+        <tr><td>UART default</td><td>9600 baud, 8N1</td></tr>
+        <tr><td>UART range</td><td>1200 – 115200 baud</td></tr>
+        <tr><td>Data mode</td><td>Transparent / fixed-point addressing</td></tr>
+      </table>
+
+      <div class="sect">Network &amp; System Use</div>
+      <table>
+        <tr><td>Topology</td><td>Star: base station ↔ tracker controllers</td></tr>
+        <tr><td>Addressing</td><td>Module address + channel per node</td></tr>
+        <tr><td>Host devices</td><td>MSF-BSC base station, MSF101, MSF102</td></tr>
+        <tr><td>Traffic</td><td>Tracking / stow commands, status, alarms</td></tr>
+        <tr><td>Advanced features</td><td>Listen-before-talk, RSSI readout, encryption key</td></tr>
+      </table>
+
+      <div class="sect">Ordering Information</div>
+      <table>
+        <tr><td>MSF-LRM</td><td>LoRa communication module, SMA, 4-pin host connector</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div style="margin-top:3mm">
+    <h2>Installation &amp; Commissioning Guidelines</h2>
+    <ul class="feat" style="columns:2; column-gap:6mm">
+      <li><b>Antenna:</b> use a 50 Ω antenna tuned to the operating band; never transmit without an antenna connected</li>
+      <li><b>Placement:</b> mount the antenna vertically, above the module row and clear of metal structures, for best line of sight</li>
+      <li><b>Coaxial cable:</b> keep the antenna cable short and use low-loss cable; seal outdoor SMA joints against moisture</li>
+      <li><b>Base station antenna:</b> mount high (mast or building) to cover the whole array field</li>
+      <li><b>Addressing:</b> give every node a unique address; all nodes in one network share the same channel and air rate</li>
+      <li><b>RF power:</b> set at commissioning to the lowest level that gives a reliable link, within the local regulatory limit</li>
+      <li><b>Link check:</b> verify RSSI at each tracker row during commissioning and log the values for maintenance reference</li>
+      <li><b>Wiring:</b> connect only with the host powered off; check VCC / GND orientation on the 4-pin cable before power-up</li>
+    </ul>
+  </div>
+
+  <div class="ftr">
+    <span>MSF-LRM LoRa Communication Module · Datasheet Rev 1.0</span>
+    <span>Specifications are subject to change without notice. Typical values at 25 °C unless stated.</span>
+    <span>Page 1 / 1</span>
+  </div>
+</div>
+</body>
+</html>
