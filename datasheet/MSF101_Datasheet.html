@@ -60,7 +60,7 @@
   <div class="hdr">
     <div>
       <div class="model">MSF101</div>
-      <div class="sub">Single-Axis Solar Tracker Controller with PV Self-Charging &amp; LoRa 433 MHz</div>
+      <div class="sub">Single-Axis Solar Tracker Controller with PV Self-Charging &amp; LoRa Wireless</div>
     </div>
     <div class="right">
       <div class="tag">PRODUCT DATASHEET</div><br>
@@ -71,7 +71,7 @@
 
   <div class="band"><b>Application:</b> Row-level drive and control of single-axis trackers at the
     <b>Vydexa 10 MW<sub>p</sub> solar PV plant</b>. Each MSF101 is self-powered from a dedicated PV module
-    and 25.6 V LiFePO<sub>4</sub> battery, and reports to the plant SCADA over a 433 MHz LoRa wireless network,
+    and 25.6 V LiFePO<sub>4</sub> battery, and reports to the plant SCADA over a LoRa wireless network,
     so no AC power or communication cabling is needed in the array field.</div>
 
   <div class="top">
@@ -85,7 +85,7 @@
         <li><b>Self-powered:</b> on-board PV charge controller for a 25.6 V (8S) LiFePO<sub>4</sub> battery, PV input up to 40 V V<sub>oc</sub> / 0.8 A</li>
         <li><b>High-current motor drive:</b> ST VNH3SP30 full H-bridge for 24 V DC tracker motors, with forward / reverse / brake control</li>
         <li><b>Motor current monitoring:</b> 50 mΩ precision shunt and sense amplifier for stall, jam and over-current detection</li>
-        <li><b>Wireless:</b> EBYTE E22-400T22S LoRa module (SX1268), fixed 433 MHz band, SMA antenna port</li>
+        <li><b>Wireless:</b> EBYTE E22-400T22S LoRa module (SX1268), SMA antenna port</li>
         <li><b>Astronomical tracking:</b> real-time clock with CR2032 backup keeps time and position through battery disconnects</li>
         <li><b>Plant functions:</b> sun tracking, backtracking, night stow, wind/storm stow on SCADA command, manual and maintenance modes</li>
         <li><b>Protection:</b> 10 A ATO blade fuses on battery and motor circuits, reverse-polarity and reverse-current blocking, driver thermal shutdown</li>
@@ -167,7 +167,7 @@
             <text x="113" y="71" font-weight="bold">10 A FUSE</text><text x="113" y="80">+ protection</text>
             <text x="205" y="68" font-weight="bold">MCU</text><text x="205" y="78">Tracking algorithm</text><text x="205" y="88">RTC + CR2032</text>
             <text x="205" y="19" font-weight="bold">DC/DC 3.3 V</text><text x="205" y="28">logic supply</text>
-            <text x="295" y="19" font-weight="bold">LoRa E22</text><text x="295" y="28">433 MHz · SMA</text>
+            <text x="295" y="19" font-weight="bold">LoRa E22</text><text x="295" y="28">SMA antenna</text>
             <text x="295" y="71" font-weight="bold">H-BRIDGE</text><text x="295" y="80">VNH3SP30</text>
             <text x="295" y="123" font-weight="bold">24 V MOTOR</text><text x="295" y="132">10 A fused</text>
             <text x="113" y="123" font-weight="bold">I/O &amp; SERVICE</text><text x="113" y="132">DIP · LEDs · Debug</text>
@@ -193,16 +193,13 @@
       <table>
         <tr><td>Technology</td><td>LoRa (Semtech SX1268)</td></tr>
         <tr><td>Radio module</td><td>EBYTE E22-400T22S</td></tr>
-        <tr><td>Frequency band</td><td><b>433 MHz – fixed</b></td></tr>
+        <tr><td>Frequency band</td><td>433 MHz (fixed)</td></tr>
         <tr><td>RF output power</td><td>Configurable, up to 22 dBm</td></tr>
         <tr><td>Receiver sensitivity</td><td>Down to –147 dBm (lowest air rate)</td></tr>
         <tr><td>Antenna</td><td>SMA female, 50 Ω, external</td></tr>
         <tr><td>Network</td><td>Star, to plant LoRa gateway → SCADA</td></tr>
         <tr><td>Module mode select</td><td>DIP switch S2 (M0 / M1)</td></tr>
       </table>
-      <div class="reg"><b>Regulatory note:</b> Operation is fixed to the <b>433 MHz band</b>, the only band
-        approved by TRCSL for this deployment; other LoRa bands are disabled. RF output power is set at
-        commissioning to meet the local limit.</div>
 
       <div class="sect">Control, Timing &amp; Interfaces</div>
       <table>
@@ -217,7 +214,7 @@
 
       <div class="sect">Ordering Information</div>
       <table>
-        <tr><td>MSF101-433</td><td>Controller, 433 MHz LoRa, 25.6 V system</td></tr>
+        <tr><td>MSF101</td><td>Controller, LoRa, 25.6 V system</td></tr>
       </table>
     </div>
   </div>
