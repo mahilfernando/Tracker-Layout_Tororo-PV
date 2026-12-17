@@ -126,7 +126,7 @@ page(3, "SYSTEM DESIGN", f'''
       ["4", "DC protection", "DC isolator units (2-pole 1000 V 32 A) + DC SPD Type II – 1 each per string", "16+16", "pcs"],
       ["5", "AC combiner panel", "MCCBs 2 × 160 A (inverter incomers), 400 A roof isolator, AC SPD Type II", "1", "set"],
       ["6", "Grid connection", "Connection to the existing Masterpact NW10 H1 solar incomer on the main LV switchboard", "1", "set"],
-      ["7", "Cabling", "Solar cable 4 mm², AC 4C × 50 mm² and 4C × 120 mm² Cu XLPE/SWA (300 m), cable tray", "1", "lot"],
+      ["7", "Cabling", "Solar cable 4 mm², AC 4C × 50 mm² and 4 × 1C × 120 mm² Cu XLPE/LSHF (300 m, trefoil) with 1C × 70 mm² Cu earth, cable tray", "1", "lot"],
       ["8", "Monitoring & control", "Remote monitoring via inverter cloud portal (no separate logger or meter)", "1", "set"],
       ["9", "Earthing", "Array bonding, connection to building earth and lightning protection", "1", "set"]],
      widths=[4, 18, 62, 7, 9])}

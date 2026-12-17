@@ -1,5 +1,5 @@
 """Rev C of the feasibility report: 299 x 550 W (164.45 kWp), site measurements (Dec 2026), user's cost edits
-(AC system lump sum with 4C x 120 mm2 Cu cable from Tororo spares). Annexes removed.
+(AC system lump sum with 4 x 1C 120 mm2 Cu XLPE/LSHF cable from Tororo spares). Annexes removed.
 Keeps the user's own Rev B edits (BOQ "Other"/"Sub Total" rows, sensitivity labels).
 Usage: python3 update_feasibility_report_550W.py <in.docx> <out.docx> <image_dir>
 image_dir (report/feas_images) holds image6_new.png (1P section), image7_new.png (2P section), image8_new.png (block diagram)."""
@@ -134,7 +134,7 @@ for row in t.rows:
         for c, v in zip(row.cells[1:], [f"{83.6/80:.2f}", f"{80.85/80:.2f}", f"{KWP/160:.2f}"]): set_cell(c, v)
 rep("299 × 620 W = 185.4 kWp", f"299 × 550 W = {KWP:.2f} kWp")
 rep("291,000 kWh/yr", f"{round(g1, -3):,.0f} kWh/yr"); rep("(24,250 kWh/month)", f"({round(g1/12, -1):,.0f} kWh/month)")
-set_par(par_starting("AC combiner panel →"), "AC combiner panel → 4C × 120 mm² Cu XLPE/SWA (≈ 300 m, from available spares at Tororo PV) → existing Masterpact NW10 H1 (1000 A) solar incomer on the main LV switchboard; the cable’s steel-wire armour serves as the protective earth (glands earthed), so no separate earth cable is run.")
+set_par(par_starting("AC combiner panel →"), "AC combiner panel → 4 × 1C × 120 mm² Cu XLPE/LSHF 0.6/1 kV single-core cables laid in trefoil (≈ 300 m, from available spares at Tororo PV) → existing Masterpact NW10 H1 (1000 A) solar incomer on the main LV switchboard. The single-core cables have no armour, so a separate 1C × 70 mm² Cu protective earth conductor runs with the circuit; gland plates for the single cores are non-magnetic.")
 
 # ---- BOQ ----
 t = table_with("No.")
