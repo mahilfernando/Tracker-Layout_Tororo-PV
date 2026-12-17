@@ -1,5 +1,5 @@
 """One-page commercial quotation (A4) for the Kampala Marriott rooftop PV - no cost breakdown.
-Figures from Kampala_Marriott_PV_Workings.xlsx (client's version, Total Project Value USD 121,115).
+Layout and wording follow the client-edited quotation (Q-KMH-PV-2026-001); figures from the workings v8.
 Run: python3 build_quotation.py  -> Kampala_Marriott_PV_Quotation.xlsx (then convert to PDF).
 """
 import os
@@ -49,29 +49,29 @@ def kv(label, value, label2=None, value2=None, bold_value=False, h=16, fill_valu
 
 # ---------------- header ----------------
 from openpyxl.drawing.image import Image as XLImage
-logo = XLImage(os.path.join(HERE, "nilesun_logo.png")); logo.width, logo.height = 74, 75
-ws.add_image(logo, "A1")
-merge(r, "C", "F", "Nile Sun Power Limited\nKampala, Uganda", font(bold=True, size=11, color=NAVY), None,
-      Alignment(horizontal="right", vertical="center", wrap_text=True), 60, border=False); r += 1
+logo = XLImage(os.path.join(HERE, "nilesun_logo.png")); logo.width, logo.height = 60, 61
+ws.add_image(logo, "F1")
+merge(r, "A", "D", "NILE SUN POWER LIMITED", font(bold=True, size=12, color=ACC), None,
+      Alignment(horizontal="left", vertical="center"), 52, border=False); r += 1
 merge(r, "A", "F", "Commercial Proposal & Quotation – Rooftop Solar PV System", font(bold=True, size=16, color=NAVY),
       None, Alignment(horizontal="center", vertical="center"), 34); r += 1
-merge(r, "A", "F", "Turnkey EPC supply, installation and commissioning · 164.45 kWp grid-tied · no battery",
-      font(italic=True, size=9, color="5B6673"), None, Alignment(horizontal="center", vertical="center"), 16, border=False); r += 1
-kv("Quotation No.:", "NSP-261217-KMH", "Date:", "17-12-2026")
+merge(r, "A", "F", "EPC supply, installation and commissioning · 164.45 kWp grid-tied",
+      font(bold=True, size=8.5, color="5B6673"), BAND, Alignment(horizontal="center", vertical="center"), 15); r += 1
+kv("Quotation No.:", "Q-KMH-PV-2026-001", "Date:", "17-12-2026")
 kv("Revision:", "B", "Valid until:", "16-01-2027 (30 days)")
 
 # ---------------- 1. project ----------------
 section("1. Project Details")
 kv("Project name:", "Kampala Marriott Hotel – 164.45 kWp Rooftop Solar PV (mezzanine roof)")
-kv("System:", "Grid-tied solar PV, self-consumption, no battery storage")
-kv("Location:", "Kampala, Uganda · 0°18'11.34\"N, 32°35'13.76\"E · Ref. drawing D18102-DD-A-104")
+kv("System:", "Grid-tied solar PV, self-consumption")
+kv("Location:", "Kampala, Uganda · 0°18'11.34\"N, 32°35'13.76\"E")
 
 # ---------------- 2. client / supplier ----------------
 section("2. Client & Supplier Details")
 kv("Client:", "Kampala Marriott Hotel", "Supplier:", "Nile Sun Power Limited", h=26)
 kv("Address:", "Kampala, Uganda", "Address:", "Kampala, Uganda", h=18)
-kv("Contact:", "Mr. Jagath", "Contact:", "Mahil Fernando", fill_value=None)
-kv("Mobile / Email:", "+256 791 811805", "Mobile / Email:", "+94 773 55 96 82 · mahil@windforce.lk", h=28)
+kv("Contact:", "Mr.Jagath", "Contact:", "Mahil Fernando")
+kv("Mobile / Email:", "256 791811805", "Mobile / Email:", "mahil@windforce.lk  256 741 541893", h=28)
 
 # ---------------- 3. quotation ----------------
 section("3. Quotation (Turnkey EPC)")
@@ -80,12 +80,12 @@ for col, h in zip("ABCDEF", ["No.", "Scope of supply & works", "", "Qty", "Unit"
     c.font = font(bold=True, size=9, color=NAVY); c.fill = PatternFill("solid", fgColor=BAND); c.border = BOX
     c.alignment = Alignment(horizontal="center", vertical="center")
 ws.merge_cells(f"B{r}:C{r}"); ws.row_dimensions[r].height = 18; r += 1
-items = [("PV modules – Jinko Tiger Neo 550 Wp bifacial N-type", "299", "nos"),
-         ("String inverters – Sigenergy Sigen PV 80M1, 80 kW, 1100 V", "2", "nos"),
+items = [("PV modules – 550 Wp bifacial N-type TOPCon (Tier-1)", "299", "nos"),
+         ("String inverters – 80 kW, 1100 V, multi-MPPT", "2", "nos"),
          ("Ballasted aluminium mounting structure, 10° tilt", "1", "lot"),
          ("DC system – PV cable, connectors, string isolators, cable tray", "1", "lot"),
          ("AC system – AC combiner panel, MCCBs, cabling to main LV switchboard", "1", "lot"),
-         ("Remote monitoring via inverter cloud portal", "1", "set"),
+         ("Smart data logger, remote monitoring", "1", "set"),
          ("Earthing & lightning protection integration", "1", "lot"),
          ("Installation, testing & commissioning", "1", "lot"),
          ("Transport, logistics & customs clearing to site", "1", "lot")]
@@ -107,7 +107,7 @@ merge(r, "A", "E", "TOTAL TURNKEY EPC PRICE (excluding VAT and other applicable 
 ws[f"F{r}"] = 102887; ws[f"F{r}"].number_format = '"USD "#,##0'; ws[f"F{r}"].font = font(bold=True, size=11, color=NAVY)
 ws[f"F{r}"].fill = PatternFill("solid", fgColor=BAND); ws[f"F{r}"].border = BOX; ws[f"F{r}"].alignment = Alignment(horizontal="center", vertical="center")
 r += 1
-merge(r, "A", "F", "Equivalent to USD 0.63 per Wp · Amount in words: One hundred two thousand eight hundred eighty-seven US Dollars only.",
+merge(r, "A", "F", "Amount in words: one hundred two thousand eight hundred eighty-seven US dollars only.",
       font(italic=True, size=8.5, color="5B6673"), None, None, 15); r += 1
 
 # ---------------- 5. commercial terms ----------------
@@ -122,7 +122,7 @@ kv("Programme:", "Equipment delivery 8–10 weeks from PO and advance payment; i
 
 # ---------------- 7. warranties ----------------
 section("6. Warranties")
-kv("PV modules:", "15-yr product · 30-yr linear power", "Inverters:", "5 years (extendable)")
+kv("PV modules:", "12-yr product · 30-yr linear power", "Inverters:", "5 years (extendable)")
 kv("Mounting structure:", "10 years", "Workmanship:", "2 years from commissioning")
 
 # ---------------- 8. notes ----------------
@@ -134,6 +134,12 @@ notes = ["1. Final quantities are subject to detailed engineering and site surve
 for n in notes:
     merge(r, "A", "F", n, font(size=8.5), None, Alignment(vertical="center", wrap_text=True), 18); r += 1
 
+r += 1
+merge(r, "A", "C", "For Nile Sun Power Limited", font(bold=True, size=9), border=False)
+merge(r, "D", "F", "Accepted by Client (Kampala Marriott Hotel)", font(bold=True, size=9), border=False); r += 3
+merge(r, "A", "C", "Mahil Fernando", font(size=9), border=False)
+merge(r, "D", "F", "Name / signature / stamp", font(size=9, color="5B6673"), border=False); r += 1
+merge(r, "A", "C", "2026.12.17", font(size=9), border=False); r += 1
 ws.page_setup.paperSize = ws.PAPERSIZE_A4; ws.page_setup.orientation = "portrait"
 ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 1; ws.sheet_properties.pageSetUpPr.fitToPage = True
 ws.page_margins.left = ws.page_margins.right = 0.4; ws.page_margins.top = ws.page_margins.bottom = 0.4
