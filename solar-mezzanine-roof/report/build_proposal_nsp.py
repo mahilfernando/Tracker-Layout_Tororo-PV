@@ -247,7 +247,7 @@ page(8, "QUOTATION", f'''
 <table class="t q"><colgroup><col style="width:5%"/><col style="width:58%"/><col style="width:8%"/><col style="width:8%"/><col style="width:21%"/></colgroup>
 <tr><th>#</th><th>Scope of supply &amp; works</th><th>Qty</th><th>Unit</th><th>Price (USD)</th></tr>{qrows}
 <tr class="tot"><td></td><td>TOTAL TURNKEY EPC PRICE (excluding VAT and other applicable taxes)</td><td></td><td></td><td>{usd(capex)}</td></tr></table>
-<p class="small">Equivalent to USD {capex/164450:.2f} per Wp. Amount in words: One hundred four thousand eight hundred eighty-seven US Dollars only.</p>
+<p class="small">Equivalent to USD {capex/164450:.2f} per Wp. Amount in words: One hundred one thousand four hundred ninety-six US Dollars only.</p>
 {tbl([["Payment terms", "75 % advance with PO · 25 % on commissioning"],
       ["Delivery", "Equipment 8–10 weeks from PO and advance; installation &amp; commissioning ≈ 4 weeks after delivery"],
       ["Taxes", "VAT, withholding tax and statutory levies excluded – charged as applicable"],
