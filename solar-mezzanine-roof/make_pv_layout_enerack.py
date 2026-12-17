@@ -14,7 +14,7 @@ from ezdxf.enums import TextEntityAlignment
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ---------------- module & Enerack structure ----------------
-MOD_L, MOD_W, MOD_P = 2382, 1134, 620
+MOD_L, MOD_W, MOD_P = 2278, 1134, 550        # Jinko Tiger Neo 550 W (JKM550N-72HL4-BDV)
 TILT = 10
 GAP = 20
 N_COLS = 23
@@ -22,12 +22,13 @@ RAIL_LEN = 8 * 3000 + 2630                    # 26,630
 RAIL_OH_START = 50                            # rail start -> first module edge
 FRAME_FIRST, FRAME_PITCH, N_FRAMES = 315, 2600, 11
 c = math.cos(math.radians(TILT))
+R1, R2 = round(MOD_L * 491 / 2382), round(MOD_L * 1891 / 2382)   # clamp rails at the same share of module length (confirm with Enerack/Jinko)
 
 TYPES = {
     # slope offsets measured from the module LOW edge
-    "2P": dict(rows=2, front_off=300, foot_span=3402, rails=[491, 1891, 2402 + 491, 2402 + 1891],
+    "2P": dict(rows=2, front_off=300, foot_span=3402, rails=[R1, R2, MOD_L + GAP + R1, MOD_L + GAP + R2],
                front_h=595, frame="ERK-W45-3800"),
-    "1P": dict(rows=1, front_off=200, foot_span=1136, rails=[491, 1891],
+    "1P": dict(rows=1, front_off=200, foot_span=1136, rails=[R1, R2],
                front_h=200, frame="ERK-W45-1400"),
 }
 for t in TYPES.values():
@@ -37,19 +38,20 @@ for t in TYPES.values():
     t["rear_h"] = t["front_h"] + sl * math.sin(math.radians(TILT))
 
 AISLE = 800
-SET_W, SET_E, SET_EDGE = 1000, 1742, 1000      # setbacks to the MODULE edge
+SET_W, SET_EDGE = 1000, 1000                    # setbacks to the MODULE edge
 ROW_LEN = N_COLS * MOD_W + (N_COLS - 1) * GAP  # 26,522
 
 # ---------------- roof (from make_pv_layout.py) ----------------
 PX = 15.5; X0, Y0 = 5796, 324
 def P(px, py): return ((px - X0) * PX, -(py - Y0) * PX)
-ROOF_W = (7684 - X0) * PX
-UPPER_BOT = P(0, 1338)[1]
+ROOF_W = 28900                                  # site visit Dec 2026 (drawing traced 29,264)
+UPPER_BOT = -15700                              # site visit Dec 2026
 LOWER_TOP = P(0, 1350)[1]
 LOWER_LIMIT = P(0, 2818)[1]
 OPT_LIMIT = P(0, 3416)[1]
 OBS = [(P(7614, 801), P(7676, 1273), "OPENING"), (P(6100, 3520), P(6474, 3710), "LIFT CORE")]
 BUILD = P(0, 4002)[1]                           # tower / building face below the roof
+SET_E = ROOF_W - SET_W - ROW_LEN                # east setback = what is left (1,378 mm)
 # existing roof ducts/vents read off the satellite image (approximate - verify on site)
 DUCTS = [(3000, -41600, 8100, -44600), (12500, -41600, 16400, -44600), (18800, -41600, 23600, -44600)]
 INV1_MODULES = 152                              # INV-01: 8 strings x 19; INV-02 gets the rest (147)
@@ -80,7 +82,7 @@ doc.layers.get("PV-SETBACK").dxf.linetype = "DASHED"
 for _ln, _lt in (("PV-CABLE-EARTH", "DASHDOT"), ("PV-CABLE-COMMS", "DASHED"), ("PV-CABLE-DC-STRING", "DOT")):
     doc.layers.get(_ln).dxf.linetype = _lt
 hm = MOD_L * c
-blk = doc.blocks.new("PV_MOD_620W")
+blk = doc.blocks.new(f"PV_MOD_{MOD_P}W")
 blk.add_lwpolyline([(0, 0), (MOD_W, 0), (MOD_W, hm), (0, hm)], close=True)
 blk.add_line((0, 0), (MOD_W, hm))
 
@@ -113,7 +115,7 @@ for idx, (ty, yt, opt) in enumerate(tables, 1):
         row_no[0] += 1
         for col in (range(N_COLS) if row_no[0] % 2 else reversed(range(N_COLS))):
             x = SET_W + col * (MOD_W + GAP)
-            msp.add_blockref("PV_MOD_620W", (x, yb), dxfattribs={"layer": lm})
+            msp.add_blockref(f"PV_MOD_{MOD_P}W", (x, yb), dxfattribs={"layer": lm})
             mod_no[0] += 1
             mod_centres.append((x + MOD_W / 2, yb + hm / 2, idx))
             svg_items.append(("rect", ("mod" if mod_no[0] <= INV1_MODULES else "mod2") + sfx, (x, yb, x + MOD_W, yb + hm)))

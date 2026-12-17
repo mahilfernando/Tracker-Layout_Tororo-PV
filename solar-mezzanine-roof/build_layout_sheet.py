@@ -7,7 +7,7 @@ plan = open(os.path.join(HERE, "PV_Layout_Enerack_10deg.svg")).read()
 TILT = 10; c, s = math.cos(math.radians(TILT)), math.sin(math.radians(TILT))
 
 def section(rows, front_off, span, front_h, rails, label):
-    L, G = 2382, 20
+    L, G = 2278, 20
     sl = rows * L + (rows - 1) * G
     k = 0.07                                         # px/mm
     ox, base = 30, 150
@@ -38,8 +38,8 @@ def section(rows, front_off, span, front_h, rails, label):
     g += f'<text class="sh" x="{X(-200)}" y="20">{label}</text>'
     return f'<svg viewBox="0 0 {X(4711+1300):.0f} 200" class="secsvg">{g}</svg>'
 
-sec2 = section(2, 300, 3402, 595, [491, 1891, 2893, 4293], "SECTION A – 2P TABLE (2 × 23 modules)")
-sec1 = section(1, 200, 1136, 200, [491, 1891], "SECTION B – 1P TABLE (1 × 23 modules)")
+sec2 = section(2, 300, 3402, 595, [469, 1808, 2767, 4106], "SECTION A – 2P TABLE (2 × 23 modules)")
+sec1 = section(1, 200, 1136, 200, [469, 1808], "SECTION B – 1P TABLE (1 × 23 modules)")
 
 html = f"""<!doctype html><html><head><meta charset="utf-8"><title>PV Layout – Enerack</title>
 <style>
@@ -123,7 +123,7 @@ td.r {{ text-align:right; }}
  </div>
  <div class="box"><h4>DESIGN DATA</h4>
   <table>
-  <tr><td>Module</td><td>620 Wp bifacial TOPCon, 2382 × 1134 × 30 mm</td></tr>
+  <tr><td>Module</td><td>Jinko Tiger Neo 550 Wp N-type bifacial, 2278 × 1134 × 30 mm</td></tr>
   <tr><td>Structure</td><td>Enerack ballast, dwg EPJ-26110401 V1.0</td></tr>
   <tr><td>Tilt / wind / snow</td><td>10° / 35 m/s / 0 kN/m²</td></tr>
   <tr><td>Rails</td><td>R80, 8 × 3000 + 2630 = 26,630 mm per line</td></tr>
@@ -137,14 +137,14 @@ td.r {{ text-align:right; }}
   <div><span style="border-color:#00a3b4"></span>Rail &nbsp; <span style="border-color:#1f8a3a"></span>Frame / post &nbsp; ■ Foot block (300 × 300 indicative)</div>
   <div><span style="border-color:#d0202a;border-top-style:dashed"></span>Setback line &nbsp; <span style="border-color:#a100a1"></span>Obstruction</div>
  </div>
- <div class="box grow" style="font-size:7.5pt;color:#4a5561">NOTES: 1. Dimensions in mm. 2. Roof outline traced from D18102-DD-A-104; verify on site.
+ <div class="box grow" style="font-size:7.5pt;color:#4a5561">NOTES: 1. Dimensions in mm. 2. Roof width and depths from site measurement (Dec 2026); outline from D18102-DD-A-104.
  3. Foot block size and ballast weight per Enerack calculation; roof load to be approved by the building structural engineer. 4. All tables lie within the architect's solar zone. 5. Inverter station and duct positions indicative – confirm on site with the hotel; C3 riser route and LV room location TBC.</div>
  <div class="tb"><table>
   <tr><td colspan="2" class="big">ROOFTOP SOLAR PV LAYOUT</td></tr>
   <tr><td>Project</td><td>Marriott Hotel – Mezzanine Roof</td></tr>
   <tr><td>Client</td><td>Kampala Marriott Hotel</td></tr>
-  <tr><td>Drawing No.</td><td>PV-LAY-D18102-002 &nbsp; Rev C</td></tr>
-  <tr><td>Date / Scale</td><td>9 November 2026 · NTS (A3)</td></tr>
+  <tr><td>Drawing No.</td><td>PV-LAY-D18102-002 &nbsp; Rev D</td></tr>
+  <tr><td>Date / Scale</td><td>17 December 2026 · NTS (A3)</td></tr>
  </table></div>
 </div></div></body></html>"""
 open(os.path.join(HERE, "PV_Layout_Enerack_10deg.html"), "w").write(html)

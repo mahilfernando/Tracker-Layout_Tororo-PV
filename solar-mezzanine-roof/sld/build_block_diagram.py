@@ -47,12 +47,12 @@ def controller(cx, cy):
             f'<polyline points="{cx-16},{cy+6} {cx-6},{cy-6} {cx+4},{cy+2} {cx+16},{cy-10}" fill="none" stroke="#c27a00" stroke-width="2.5"/>')
 
 g.append(f'<text x="40" y="52" class="h">Rooftop Solar PV System – Kampala Marriott Hotel</text>')
-g.append(f'<text x="40" y="80" class="sub">185.4 kWp grid-tied system · all solar energy used by the hotel · no battery</text>')
+g.append(f'<text x="40" y="80" class="sub">164.45 kWp grid-tied system · all solar energy used by the hotel · no battery</text>')
 
 Y, BH, BW = 130, 210, 230
 xs = [40, 360, 680, 1000, 1320]
 BLUE, BS = "#eef2f6", "#14365d"
-box(xs[0], Y, BW, BH, "Solar Panels", ["299 panels × 620 W", "185.4 kWp on the roof"], "#eef4ff", "#1f4fb5", sun_panel)
+box(xs[0], Y, BW, BH, "Solar Panels", ["299 panels × 550 W", "164.45 kWp on the roof"], "#eef4ff", "#1f4fb5", sun_panel)
 box(xs[1], Y, BW, BH, "2 Inverters", ["2 × 80 kW", "convert DC to AC power"], BLUE, BS, inverter)
 box(xs[2], Y, BW, BH, "AC Combiner Panel", ["on the roof", "joins both inverters"], BLUE, BS, panel)
 box(xs[3], Y, BW, BH, "Main Switchboard", ["hotel LV room", "solar + grid meet here"], BLUE, BS, panel)

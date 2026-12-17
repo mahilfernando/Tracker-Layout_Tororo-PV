@@ -1,18 +1,18 @@
-"""Marriott proposal in the NileSun 'Option A' house style (cover + numbered sections + one-page quotation + annexes).
+"""Marriott proposal in the NileSun 'Option A' house style (cover + numbered sections + one-page quotation; no annexes).
 Run: python3 build_proposal_nsp.py && node proposal_nsp_pdf.js  -> Kampala_Marriott_PV_Proposal_NSP.pdf
 """
 import os, json, base64
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-fin = json.load(open(os.path.join(HERE, "proposal_fin_v8.json")))   # PVsyst P50 + UEDCL bill Oct 2026 tariffs + final workings
+fin = json.load(open(os.path.join(HERE, "proposal_fin_v9.json")))   # 299 x 550 W, PVsyst P50 scaled, UEDCL bill tariffs, final workings
 mon = json.load(open(os.path.join(HERE, "monthly.json")))
 tou = json.load(open(os.path.join(HERE, "tou.json")))
 
 NAVY, GRN, ORG, ORG2, INK, MUT, CARD, LINE = "#1f3f8f", "#3c9a46", "#f4a522", "#f6c560", "#222", "#6b7480", "#eef2f8", "#cfd6e0"
-REF, DATE, VALID = "NSP-261105-KMH", "05-Nov-2026", "05-Dec-2026"
-TITLE = "185.4 kWp Grid-Tied Rooftop Solar PV System"
-FOOT = "185.4 kWp Rooftop Solar PV – Kampala Marriott Hotel  |  NileSun Power Ltd"
+REF, DATE, VALID = "NSP-261217-KMH", "17-Dec-2026", "16-Jan-2027"
+TITLE = "164.45 kWp Grid-Tied Rooftop Solar PV System"
+FOOT = "164.45 kWp Rooftop Solar PV – Kampala Marriott Hotel  |  NileSun Power Ltd"
 
 def b64(p):
     ext = p.rsplit(".", 1)[1].lower().replace("jpg", "jpeg")
@@ -79,8 +79,8 @@ pages.append(f'''<section class="page cover">{stripes("stripe big")}
 <div class="cv-logo"><img src="{LOGO}"/></div>
 <div class="cv-photo" style="background-image:url({HOTEL})"></div>
 <div class="cv-kicker">TECHNICAL &amp; COMMERCIAL PROPOSAL</div>
-<div class="cv-title">185.4 kWp Rooftop<br/>Solar PV System</div>
-<div class="cv-sub">299 × 620 Wp solar panels &nbsp;|&nbsp; 2 × 80 kW grid-tied inverters</div>
+<div class="cv-title">164.45 kWp Rooftop<br/>Solar PV System</div>
+<div class="cv-sub">299 × 550 Wp solar panels &nbsp;|&nbsp; 2 × 80 kW grid-tied inverters</div>
 <div class="cv-box"><div><span>PREPARED FOR</span><b>Kampala Marriott Hotel</b><p>Mezzanine roof, Kampala, Uganda</p></div>
 <div><span>PREPARED BY</span><b>NileSun Power Ltd</b><p>Contact: Mahil Fernando<br/>Tel: +256 708669574 &nbsp;|&nbsp; +94 773 55 96 82<br/>Email: sales@nilesunpower.com<br/>Ref: {REF} &nbsp;|&nbsp; {DATE}</p></div></div>
 <div class="cv-valid">Valid until {VALID} &nbsp;|&nbsp; Clean Energy - Brighter Tomorrow</div>
@@ -94,12 +94,12 @@ page(2, "TECHNICAL &amp; COMMERCIAL PROPOSAL", f'''
       ["Client Name", "Kampala Marriott Hotel", "Contact No.", "Mr. Jagath<br/>+256 791 811805", "Client Email", ""],
       ["Site Address", "Kampala Marriott Hotel, mezzanine roof, Kampala", "Supply Type", "Three-phase 400 V, UEDCL, main LV switchboard", "VAT TIN No.", ""]],
      head=False, cls="kv6", widths=[12, 22, 11, 22, 11, 22])}
-{cards([("185.4 kWp", "Solar array capacity"), ("160 kW", "Inverters (2 × 80 kW)"), ("299 nos", "620 Wp solar panels"), (usd(capex), "Turnkey price excl. VAT"),
+{cards([("164.45 kWp", "Solar array capacity"), ("160 kW", "Inverters (2 × 80 kW)"), ("299 nos", "550 Wp solar panels"), (usd(capex), "Turnkey price excl. VAT"),
         (f"{gen1/365:,.0f} kWh", "Avg. daily generation"), (f"{gen1/1000:,.1f} MWh", "Est. annual generation"), (usd(y1), "Savings in year 1"), (f"{pb:.1f} years", "Payback period")])}
 {H("1. Executive Summary")}
 <p>NileSun Power Ltd is pleased to submit this proposal for the design, supply, installation and commissioning of a
-<b>185.4 kWp grid-tied rooftop solar PV system</b> on the mezzanine roof of the <b>Kampala Marriott Hotel</b>:
-<b>299 × 620 W N-type bifacial solar panels</b> on a ballasted aluminium structure at 10° tilt, with
+<b>164.45 kWp grid-tied rooftop solar PV system</b> on the mezzanine roof of the <b>Kampala Marriott Hotel</b>:
+<b>299 × 550 W N-type bifacial solar panels</b> on a ballasted aluminium structure at 10° tilt, with
 <b>two 80 kW three-phase string inverters</b> connected to the hotel's main LV switchboard.</p>
 <p>The array generates about <b>{gen1:,.0f} kWh per year</b> (approx. {gen1/365:,.0f} kWh/day). The hotel used 981,901 kWh
 in October 2026 (UEDCL bill), so every solar kWh is used on site and directly reduces grid purchases. At the UEDCL shoulder
@@ -109,7 +109,7 @@ tariff of UGX 357/kWh (≈ USD {tar+1e-9:.4f}/kWh at UGX 4,100/USD) this saves a
 {H("Key Benefits")}
 <ul class="dots"><li>Lower bills: solar energy covers part of the hotel's daytime load at USD {lcoe:.3f}/kWh versus USD {tar:.3f}/kWh from the grid.</li>
 <li>Fast payback ({pb:.1f} years) and {usd(sav25)} savings over 25 years.</li>
-<li>Long life: Astronergy N-type bifacial panels (15-year product, 30-year power warranty); remote monitoring of generation and savings.</li></ul>''')
+<li>Long life: Jinko Tiger Neo N-type bifacial panels (12-year product, 30-year power warranty); remote monitoring of generation and savings.</li></ul>''')
 
 # ---------------- page 3: equipment, array, generation ----------------
 mk = fin["pvsyst_monthly"]   # PVsyst E_Grid, P50
@@ -120,23 +120,23 @@ genchart = f'<svg viewBox="0 0 680 108" class="chart">{"".join(s)}</svg>'
 page(3, "SYSTEM DESIGN", f'''
 {H("2. Equipment Schedule (Bill of Materials)")}
 {tbl([["#", "Item", "Specification", "Qty", "UoM"],
-      ["1", "Solar panels", "Astronergy ASTRO N7 CHSM66RN(DG)/F-BH 620 Wp N-type TOPCon bifacial, 2382 × 1134 × 30 mm (Annex 4)", "299", "pcs"],
-      ["2", "String inverters", "Sigenergy Sigen PV 80M1, 80 kW three-phase, 1100 V DC, with monitoring (Annex 3)", "2", "pcs"],
-      ["3", "Mounting structure", "Enerack ballasted aluminium system, 10° tilt, 6 × 2P + 1 × 1P tables, no roof penetration (Annex 5)", "1", "system"],
+      ["1", "Solar panels", "Jinko Tiger Neo JKM550N-72HL4-BDV 550 Wp N-type bifacial, 2278 × 1134 × 30 mm", "299", "pcs"],
+      ["2", "String inverters", "Sigenergy Sigen PV 80M1, 80 kW three-phase, 1100 V DC, with monitoring", "2", "pcs"],
+      ["3", "Mounting structure", "Enerack ballasted aluminium system, 10° tilt, 6 × 2P + 1 × 1P tables, no roof penetration", "1", "system"],
       ["4", "DC protection", "DC isolator units (2-pole 1000 V 32 A) + DC SPD Type II – 1 each per string", "16+16", "pcs"],
       ["5", "AC combiner panel", "MCCBs 2 × 160 A (inverter incomers), 400 A roof isolator, AC SPD Type II", "1", "set"],
       ["6", "Grid connection", "Connection to the existing Masterpact NW10 H1 solar incomer on the main LV switchboard", "1", "set"],
-      ["7", "Cabling", "Solar cable 4 mm², AC 4C × 50 mm² and 4C × 240 mm² Al XLPE/SWA, cable tray", "1", "lot"],
+      ["7", "Cabling", "Solar cable 4 mm², AC 4C × 50 mm² and 4C × 120 mm² Cu XLPE/SWA (300 m), cable tray", "1", "lot"],
       ["8", "Monitoring & control", "Remote monitoring via inverter cloud portal (no separate logger or meter)", "1", "set"],
       ["9", "Earthing", "Array bonding, connection to building earth and lightning protection", "1", "set"]],
      widths=[4, 18, 62, 7, 9])}
 {H("3. Solar Array &amp; Inverters")}
-<div class="two">{tbl([["Solar array", "Value"], ["Panels", "299 × 620 W = 185.4 kWp"], ["Arrangement", "7 tables: 6 × 2P×23, 1 × 1P×23 (portrait)"],
-                       ["DC / AC ratio", "185.4 kWp / 160 kW = 1.16"], ["Location / tilt", "Flat concrete mezzanine roof, 10°"], ["Panel area", "approx. 808 m² (299 panels)"]], widths=[42, 58])}
-{tbl([["Inverters", "Value"], ["INV-01", "152 panels = 94.2 kWp, 8 strings × 19"], ["INV-02", "147 panels = 91.1 kWp, 3 × 19 + 5 × 18"],
+<div class="two">{tbl([["Solar array", "Value"], ["Panels", "299 × 550 W = 164.45 kWp"], ["Arrangement", "7 tables: 6 × 2P×23, 1 × 1P×23 (portrait)"],
+                       ["DC / AC ratio", "164.45 kWp / 160 kW = 1.03"], ["Location / tilt", "Flat concrete mezzanine roof, 10°"], ["Panel area", "approx. 772 m² (299 panels)"]], widths=[42, 58])}
+{tbl([["Inverters", "Value"], ["INV-01", "152 panels = 83.6 kWp, 8 strings × 19"], ["INV-02", "147 panels = 80.9 kWp, 3 × 19 + 5 × 18"],
       ["AC output", "2 × 80 kW, 400 V 3N~"], ["Connection", "AC combiner → MLVS via riser"]], widths=[38, 62])}</div>
 {H("4. Estimated Energy Generation")}
-<p class="small">PVsyst V8.1.8 simulation (P50, Meteonorm 9.0, PR 85.4 %, Annex 7). Annual total <b>{gen1:,.0f} kWh</b> (≈ {gen1/185.38:,.0f} kWh/kWp).</p>{genchart}''')
+<p class="small">PVsyst V8.1.8 simulation (P50, Meteonorm 9.0, PR 85.4 %), scaled to 164.45 kWp. Annual total <b>{gen1:,.0f} kWh</b> (≈ {gen1/164.45:,.0f} kWh/kWp).</p>{genchart}''')
 
 # ---------------- page 4: plan + site ----------------
 page(4, "PLAN VIEWS", f'''
@@ -144,7 +144,7 @@ page(4, "PLAN VIEWS", f'''
 <p class="small">The 299 panels are placed on the mezzanine roof on 7 Enerack
 ballast tables at 10° tilt with 800 mm service aisles. INV-01 feeds tables T1–T4 (part), INV-02 feeds T4 (part)–T7. The inverter station and AC
 combiner panel sit at the south-east corner; the AC cable runs to the main LV switchboard via the building riser.</p>
-<div class="fig"><img src="{PLAN}" style="max-height:178mm"/><div class="cap">Proposed solar installation – Kampala Marriott Hotel, mezzanine roof (0°18'11.34"N, 32°35'13.76"E). Full drawing in Annex 2.</div></div>''')
+<div class="fig"><img src="{PLAN}" style="max-height:178mm"/><div class="cap">Proposed solar installation – Kampala Marriott Hotel, mezzanine roof (0°18'11.34"N, 32°35'13.76"E).</div></div>''')
 
 # ---------------- page 5: energy use / TOU ----------------
 tr = fin["tou_rows"]; ph = fin["hourly"]
@@ -177,7 +177,7 @@ air-conditioning, kitchen and laundry loads are high; no solar energy is assigne
 def blk(x, y, w, h, t, s_, c):
     return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="5" fill="{c}"/>'
             f'<text x="{x+w/2}" y="{y+h/2-2}" class="bt" text-anchor="middle">{t}</text><text x="{x+w/2}" y="{y+h/2+11}" class="bs" text-anchor="middle">{s_}</text>')
-d = [blk(40, 20, 130, 44, "PV ARRAY 1", "152 × 620 W = 94.2 kWp", NAVY), blk(40, 150, 130, 44, "PV ARRAY 2", "147 × 620 W = 91.1 kWp", "#2c7a6b"),
+d = [blk(40, 20, 130, 44, "PV ARRAY 1", "152 × 550 W = 83.6 kWp", NAVY), blk(40, 150, 130, 44, "PV ARRAY 2", "147 × 550 W = 80.9 kWp", "#2c7a6b"),
      blk(240, 20, 130, 44, "INVERTER 1", "80 kW three-phase", "#2f5fc4"), blk(240, 150, 130, 44, "INVERTER 2", "80 kW three-phase", "#2f5fc4"),
      blk(430, 78, 120, 58, "AC COMBINER", "MCCBs, SPD, isolator", "#555"), blk(600, 78, 120, 58, "MAIN LV SWITCHBOARD", "NW10 H1 solar incomer", "#555"),
      blk(600, 6, 120, 44, "UEDCL GRID", "three-phase + meter", "#555"), blk(600, 170, 120, 44, "HOTEL LOADS", "≈ 1 GWh / month", GRN),
@@ -232,7 +232,7 @@ page(7, "FINANCIAL ANALYSIS", f'''
 <p class="small">No O&amp;M or inverter-replacement cost is included. Values in brackets are negative (investment not yet recovered).</p>''')
 
 # ---------------- page 8: quotation + financial summary ----------------
-items = [("PV modules – Astronergy ASTRO N7 620 Wp bifacial N-type TOPCon", "299", "nos"), ("String inverters – Sigenergy Sigen PV 80M1, 80 kW, 1100 V", "2", "nos"),
+items = [("PV modules – Jinko Tiger Neo 550 Wp bifacial N-type", "299", "nos"), ("String inverters – Sigenergy Sigen PV 80M1, 80 kW, 1100 V", "2", "nos"),
          ("Ballasted aluminium mounting structure, 10° tilt", "1", "lot"), ("DC system – PV cable, connectors, string isolators, cable tray", "1", "lot"),
          ("AC system – AC combiner panel, MCCBs, cabling to main LV switchboard", "1", "lot"), ("Remote monitoring via inverter cloud portal", "1", "set"),
          ("Earthing &amp; lightning protection integration", "1", "lot"), ("Installation, testing &amp; commissioning", "1", "lot"),
@@ -241,13 +241,13 @@ qrows = "".join(f"<tr><td>{i}</td><td>{d_}</td><td>{q}</td><td>{u}</td>" + (f'<t
                 for i, (d_, q, u) in enumerate(items, 1))
 sens = fin["sens"]
 page(8, "QUOTATION", f'''
-{H("13. Quotation for 185.4 kWp Rooftop Solar PV – Turnkey EPC")}
+{H("13. Quotation for 164.45 kWp Rooftop Solar PV – Turnkey EPC")}
 {tbl([["Quote No.", REF, "Date", DATE, "Valid Until", VALID], ["Client", "Kampala Marriott Hotel", "Contact", "Mahil Fernando", "Currency", "USD"]],
      head=False, cls="kv6", widths=[12, 24, 10, 20, 12, 22])}
 <table class="t q"><colgroup><col style="width:5%"/><col style="width:58%"/><col style="width:8%"/><col style="width:8%"/><col style="width:21%"/></colgroup>
 <tr><th>#</th><th>Scope of supply &amp; works</th><th>Qty</th><th>Unit</th><th>Price (USD)</th></tr>{qrows}
 <tr class="tot"><td></td><td>TOTAL TURNKEY EPC PRICE (excluding VAT and other applicable taxes)</td><td></td><td></td><td>{usd(capex)}</td></tr></table>
-<p class="small">Equivalent to USD {capex/185400:.2f} per Wp. Amount in words: One hundred thirty-nine thousand eight hundred eighty-one US Dollars only.</p>
+<p class="small">Equivalent to USD {capex/164450:.2f} per Wp. Amount in words: One hundred thousand eight hundred fifty-three US Dollars only.</p>
 {tbl([["Payment terms", "75 % advance with PO · 25 % on commissioning"],
       ["Delivery", "Equipment 8–10 weeks from PO and advance; installation &amp; commissioning ≈ 4 weeks after delivery"],
       ["Taxes", "VAT, withholding tax and statutory levies excluded – charged as applicable"],
@@ -255,7 +255,7 @@ page(8, "QUOTATION", f'''
       ["Client to provide", "Roof access, connection to the existing NW10 H1 solar incomer on the main LV switchboard, power &amp; water during installation"]], head=False, cls="kv", widths=[20, 80])}
 ''')
 
-# ---------------- page 9: tariff sensitivity + annex index ----------------
+# ---------------- page 9: financial summary + tariff sensitivity ----------------
 page(9, "FINANCIAL SUMMARY", f'''
 {H("14. Financial Summary &amp; Payback")}
 {cards([(usd(capex), "Total investment (excl. VAT)"), (usd(y1), "Savings in year 1"), (f"{pb:.1f} years", "Payback period"), (f"{irr*100:.1f} %", "IRR (25 years)"),
@@ -265,18 +265,9 @@ page(9, "FINANCIAL SUMMARY", f'''
      [[(f"{t+1e-9:.4f} (base)" if abs(t-tar) < 1e-9 else f"{t:.4f}" if t not in (0.04, 0.06, 0.07, 0.10, 0.12) else f"{t:.2f}"), f"{s1:,.0f}", f"{p:.1f}", f"{i*100:.1f} %", f"{n:,.0f}"] for t, s1, p, i, n in sens], cls="num hl3 tight", widths=[24, 20, 18, 16, 22])}
 <p class="small">The project remains attractive over a wide tariff range. The break-even tariff (NPV = 0 at 10 %) is about
 <b>USD {fin['breakeven']:.4f}/kWh</b> – roughly {round((1-fin['breakeven']/tar)*100)} % below today's shoulder tariff. Other rows: with the 40 % energy rebate = USD {fin['scen']['rebate']:.4f}; VAT not recoverable = USD {fin['scen']['novat']:.4f}.</p>
-{H("Annexes")}
-{tbl([["Annex", "Title", "Page"],
-      ["Annex 1", "Single-line diagram – PV system &amp; grid connection", "10"],
-      ["Annex 2", "Solar PV layout – mezzanine roof", "11"],
-      ["Annex 3", "Data sheet – Sigenergy Sigen PV inverter (80 kW)", "12–13"],
-      ["Annex 4", "Data sheet – Astronergy ASTRO N7 620 W bifacial solar module", "14–15"],
-      ["Annex 5", "PV structural drawing – Enerack ballast system", "16–17"],
-      ["Annex 6", "Quotation – 185.4 kWp rooftop solar PV (one page)", "18"],
-      ["Annex 7", "PVsyst simulation report – P50 energy yield (V8.1.8, VC0)", "19–25"]], cls="tight", widths=[14, 74, 12])}
 {H("Next Steps")}
 <ol class="steps"><li>Review of this proposal and clarification meeting with the hotel's engineering team.</li>
-<li>Site survey: roof condition, LV switchboard, cable route and inverter location.</li>
+<li>Detailed design from the site survey (Dec 2026): duct position, cable route and inverter location.</li>
 <li>Confirmation of the tariff from recent utility bills and structural review of the roof.</li>
 <li>Purchase order and advance payment – project start.</li></ol>
 <p class="thanks">Thank you for considering NileSun Power Ltd. Contact: Mahil Fernando &nbsp;|&nbsp; +256 708669574 &nbsp;|&nbsp; sales@nilesunpower.com</p>''')

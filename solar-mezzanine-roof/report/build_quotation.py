@@ -55,14 +55,14 @@ merge(r, "C", "F", "Nile Sun Power Limited\nKampala, Uganda", font(bold=True, si
       Alignment(horizontal="right", vertical="center", wrap_text=True), 60, border=False); r += 1
 merge(r, "A", "F", "Commercial Proposal & Quotation – Rooftop Solar PV System", font(bold=True, size=16, color=NAVY),
       None, Alignment(horizontal="center", vertical="center"), 34); r += 1
-merge(r, "A", "F", "Turnkey EPC supply, installation and commissioning · 185.4 kWp grid-tied · no battery",
+merge(r, "A", "F", "Turnkey EPC supply, installation and commissioning · 164.45 kWp grid-tied · no battery",
       font(italic=True, size=9, color="5B6673"), None, Alignment(horizontal="center", vertical="center"), 16, border=False); r += 1
-kv("Quotation No.:", "NSP-261105-KMH", "Date:", "05-11-2026")
-kv("Revision:", "A", "Valid until:", "05-12-2026 (30 days)")
+kv("Quotation No.:", "NSP-261217-KMH", "Date:", "17-12-2026")
+kv("Revision:", "B", "Valid until:", "16-01-2027 (30 days)")
 
 # ---------------- 1. project ----------------
 section("1. Project Details")
-kv("Project name:", "Kampala Marriott Hotel – 185.4 kWp Rooftop Solar PV (mezzanine roof)")
+kv("Project name:", "Kampala Marriott Hotel – 164.45 kWp Rooftop Solar PV (mezzanine roof)")
 kv("System:", "Grid-tied solar PV, self-consumption, no battery storage")
 kv("Location:", "Kampala, Uganda · 0°18'11.34\"N, 32°35'13.76\"E · Ref. drawing D18102-DD-A-104")
 
@@ -80,7 +80,7 @@ for col, h in zip("ABCDEF", ["No.", "Scope of supply & works", "", "Qty", "Unit"
     c.font = font(bold=True, size=9, color=NAVY); c.fill = PatternFill("solid", fgColor=BAND); c.border = BOX
     c.alignment = Alignment(horizontal="center", vertical="center")
 ws.merge_cells(f"B{r}:C{r}"); ws.row_dimensions[r].height = 18; r += 1
-items = [("PV modules – Astronergy ASTRO N7 620 Wp bifacial N-type TOPCon", "299", "nos"),
+items = [("PV modules – Jinko Tiger Neo 550 Wp bifacial N-type", "299", "nos"),
          ("String inverters – Sigenergy Sigen PV 80M1, 80 kW, 1100 V", "2", "nos"),
          ("Ballasted aluminium mounting structure, 10° tilt", "1", "lot"),
          ("DC system – PV cable, connectors, string isolators, cable tray", "1", "lot"),
@@ -99,15 +99,15 @@ for i, (d, q, u) in enumerate(items, start=1):
     ws.row_dimensions[r].height = 16
     r += 1
 ws.merge_cells(f"F{first}:F{r-1}")
-c = ws[f"F{first}"]; c.value = 139881; c.number_format = '"USD "#,##0'
+c = ws[f"F{first}"]; c.value = 100853; c.number_format = '"USD "#,##0'
 c.font = font(bold=True, size=16, color=ACC); c.alignment = Alignment(horizontal="center", vertical="center")
 for rr in range(first, r): ws[f"F{rr}"].border = BOX
 merge(r, "A", "E", "TOTAL TURNKEY EPC PRICE (excluding VAT and other applicable taxes)", font(bold=True, size=10),
       BAND, Alignment(horizontal="right", vertical="center", indent=1), 20)
-ws[f"F{r}"] = 139881; ws[f"F{r}"].number_format = '"USD "#,##0'; ws[f"F{r}"].font = font(bold=True, size=11, color=NAVY)
+ws[f"F{r}"] = 100853; ws[f"F{r}"].number_format = '"USD "#,##0'; ws[f"F{r}"].font = font(bold=True, size=11, color=NAVY)
 ws[f"F{r}"].fill = PatternFill("solid", fgColor=BAND); ws[f"F{r}"].border = BOX; ws[f"F{r}"].alignment = Alignment(horizontal="center", vertical="center")
 r += 1
-merge(r, "A", "F", "Equivalent to USD 0.75 per Wp · Amount in words: One hundred thirty-nine thousand eight hundred eighty-one US Dollars only.",
+merge(r, "A", "F", "Equivalent to USD 0.61 per Wp · Amount in words: One hundred thousand eight hundred fifty-three US Dollars only.",
       font(italic=True, size=8.5, color="5B6673"), None, None, 15); r += 1
 
 # ---------------- 5. commercial terms ----------------
