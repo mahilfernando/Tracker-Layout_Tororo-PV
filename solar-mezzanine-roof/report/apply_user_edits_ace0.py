@@ -14,3 +14,5 @@ e["K35"] = "=355000/4100"; e["K36"] = "=436000/4100"
 e["E36"] = None
 e["G36"] = "Not Reruired, XLPE armored can use for earthing from one side"
 wb.save(P)
+# 30 % margin (client decision, 17-Dec-2026)
+wb = openpyxl.load_workbook(P); wb["BOQ"]["H15"] = "=H14*30%"; wb.save(P)
