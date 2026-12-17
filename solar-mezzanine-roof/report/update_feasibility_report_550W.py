@@ -140,6 +140,7 @@ set_par(par_starting("AC combiner panel →"), "AC combiner panel → 4 × 1C ×
 t = table_with("No.")
 rows = {"Supply of PV modules": ("Supply of PV modules, 550 Wp (299 Nos Modules)", f"{KWP:.2f} kWp", f"{B[4]/WP:.3f}", B[4]),
         "Supply of Mounting structure": ("Supply of Mounting structure (Enerack, 7 tables)", "Lot", "Lump sum", B[6]),
+        "Supply of String inverters": (None, None, f"{B[5]/2:,.0f}", B[5]),
         "Supply of DC system": (None, None, f"USD {B[7]/WP:.3f}/Wp", B[7]),
         "Supply of AC system": (None, None, "Lump sum", B[8]), "Earthing": (None, None, "Lump sum", B[9]),
         "Installation, testing": (None, None, "Lump sum", B[10]), "Transport, logistics": (None, None, "Lump sum", B[11])}
