@@ -13,7 +13,7 @@ const doc = new Document({
         transformation: { width: W, height: H },
         altText: { title: "Single-line diagram", description: "PV system single-line diagram PV-SLD-D18102-004", name: "SLD" } })] }),
       new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 60 }, children: [new TextRun({
-        text: "Figure – Single-line diagram, 185.4 kWp rooftop PV (drawing PV-SLD-D18102-004 Rev A)", italics: true, size: 16, color: "5B6673" })] }),
+        text: "Figure – Single-line diagram, 164.45 kWp rooftop PV (drawing PV-SLD-D18102-004 Rev C)", italics: true, size: 16, color: "5B6673" })] }),
     ],
   }],
 });

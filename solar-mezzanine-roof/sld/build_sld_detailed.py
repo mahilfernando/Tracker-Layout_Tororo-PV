@@ -1,7 +1,7 @@
 """Detailed string-level SLD (contractor style): every string with DC SPD + DC isolator, inverters, AC combiner,
 MLVS, UEDCL supply, earthing, general notes/specs and title block.
 Run: python3 build_sld_detailed.py && node sld_detailed_pdf.js  -> PV_SLD_Detailed.svg / .pdf / .png
-Equipment per supplied data sheets: Astronergy ASTRO N7 CHSM66RN(DG)/F-BH 620 W; Sigenergy Sigen PV 80M1.
+Equipment per supplied data sheets: Jinko Tiger Neo JKM550N-72HL4-BDV 550 W; Sigenergy Sigen PV 80M1.
 """
 import os
 from html import escape
@@ -70,12 +70,12 @@ def earth(x, y):
 # ------------------------------------------------------------------ frames
 R(10, 10, W - 20, H - 20, BLK, 2.2, "#fff")
 R(30, 30, W - 60, H - 60, BLK, 1.2)
-T(50, 58, "SINGLE LINE DIAGRAM – 185.4 kWp GRID-TIED ROOFTOP SOLAR PV SYSTEM", 15, weight="bold")
-T(50, 76, "Kampala Marriott Hotel – mezzanine roof  ·  299 × 620 Wp (Astronergy ASTRO N7)  ·  2 × 80 kW (Sigenergy Sigen PV 80M1)  ·  400 V 3N~ 50 Hz", 10, color="#333")
+T(50, 58, "SINGLE LINE DIAGRAM – 164.45 kWp GRID-TIED ROOFTOP SOLAR PV SYSTEM", 15, weight="bold")
+T(50, 76, "Kampala Marriott Hotel – mezzanine roof  ·  299 × 550 Wp (Jinko Tiger Neo)  ·  2 × 80 kW (Sigenergy Sigen PV 80M1)  ·  400 V 3N~ 50 Hz", 10, color="#333")
 
 # ------------------------------------------------------------------ PV arrays + DC side
-INV = [dict(name="Inverter - 01", n=152, kwp="94.24", strings=[19] * 8, top=100),
-       dict(name="Inverter - 02", n=147, kwp="91.14", strings=[19, 19, 19, 18, 18, 18, 18, 18], top=590)]
+INV = [dict(name="Inverter - 01", n=152, kwp="83.60", strings=[19] * 8, top=100),
+       dict(name="Inverter - 02", n=147, kwp="80.85", strings=[19, 19, 19, 18, 18, 18, 18, 18], top=590)]
 AX, SPDX, ISOX, IX, IW = 48, 330, 390, 540, 120
 for inv in INV:
     top = inv["top"]; ns = len(inv["strings"]); pitch = 50
@@ -93,7 +93,7 @@ for inv in INV:
     T(IX + IW / 2, iy0 - 5, inv["name"], 8, "middle")
     for i, nm in enumerate(inv["strings"]):
         y = top + 66 + i * pitch; yp, yn = y, y + 14
-        T(AX, y - 8, f"PV String {i+1} ({nm} × 620 Wp photovoltaic panels)", 8)
+        T(AX, y - 8, f"PV String {i+1} ({nm} × 550 Wp photovoltaic panels)", 8)
         for k, px in enumerate((AX, AX + 70, AX + 190)):
             panel(px, y + 7)
         T(AX + 145, y + 11, "· · ·", 10, "middle")
@@ -155,7 +155,7 @@ R(CX + 20, 900, 110, 10, GRN, 1.2, "#e8f6ea"); T(CX + 75, 925, "Earth bar (ACCP)
 # ------------------------------------------------------------------ C3 -> MLVS
 MX = 1150
 ac4((CX + 210, MX + 40), YO)
-T((CX + 210 + MX) / 2, YO + 70, "C3: AC cable 4C × 240 mm² Al", 8, "middle", "bold"); T((CX + 210 + MX) / 2, YO + 81, "XLPE/SWA ≈ 200 m (via riser)", 8, "middle", "bold")
+for k, t in enumerate(("C3: 4 × 1C ×", "120 mm² Cu", "XLPE/LSHF", "trefoil ≈ 300 m")): T((CX + 210 + MX) / 2, YO + 70 + k * 11, t, 8, "middle", "bold")
 R(MX, 120, 230, 850, BLK, 1.3, dash="7 4")
 T(MX + 8, 138, "MAIN LV SWITCHBOARD (MLVS)", 9, "start", "bold")
 T(MX + 8, 151, "LV room · existing · 400 V 3N~", 8, "start")
@@ -195,7 +195,7 @@ PL([(IX + 10, INV[1]["iy1"]), (IX + 10, EY)], GRN, 1.1)
 PL([(CX + 75, 910), (CX + 75, EY)], GRN, 1.4)
 T(270, EY - 6, "1C × 16 mm² Cu (G/Y) – frame & structure bonding", 8, "middle", color=GRN)
 T(IX + 90, EY - 6, "1C × 25 mm² Cu (G/Y) – inverter earth", 8, "start", color=GRN)
-T(CX + 230, EY - 6, "E3: C3 SWA armour as PE – ACCP to MET", 8, "start", color=GRN)
+T(CX + 230, EY - 6, "E3: 1C × 70 mm² Cu PE – ACCP to MET ≈ 300 m", 8, "start", color=GRN)
 
 # ------------------------------------------------------------------ general notes / specifications
 NX, NW = 1400, 250
@@ -203,18 +203,18 @@ R(NX, 40, NW, 760, BLK, 1.4, "#fff", 10)
 T(NX + NW / 2, 60, "General Notes", 12, "middle", "bold")
 L(NX + 10, 68, NX + NW - 10, 68)
 notes = [
- ("", "This diagram shows the electrical schematic of the 185.4 kWp grid-tied solar PV system (no battery)."),
- ("1. PV modules", "Astronergy ASTRO N7 CHSM66RN(DG)/F-BH, 620 Wp bifacial; Voc 49.04 V, Isc 16.11 A, Vmp 41.56 V, Imp 14.92 A"),
- ("2. Strings", "INV-01: 8 × 19 = 152 (94.24 kWp); INV-02: 3 × 19 + 5 × 18 = 147 (91.14 kWp). Max string Voc ≈ 955 V (15 °C) < 1100 V"),
+ ("", "This diagram shows the electrical schematic of the 164.45 kWp grid-tied solar PV system (no battery)."),
+ ("1. PV modules", "Jinko Tiger Neo JKM550N-72HL4-BDV, 550 Wp N-type bifacial, 2278 × 1134 × 30 mm; Voc 50.27 V, Isc ≈ 13.98 A, Vmp 41.58 V, Imp 13.23 A"),
+ ("2. Strings", "INV-01: 8 × 19 = 152 (83.60 kWp); INV-02: 3 × 19 + 5 × 18 = 147 (80.85 kWp). Max string Voc ≈ 986 V (cold) < 1100 V"),
  ("3. Inverters", "2 × Sigenergy Sigen PV 80M1, 80 kW, 400 V 3N~; max AC current 133.7 A; 2 strings per MPPT (max 40 A/MPPT)"),
  ("4. DC cables", "1C × 4 mm² Cu H1Z2Z2-K, 1.5 kV DC, IEC 62930 / EN 50618, UV resistant"),
- ("5. AC cables", "C1, C2: 4C × 50 mm² Cu XLPE; C3: 4C × 240 mm² Al XLPE/SWA ≈ 200 m (spare stock), 0.6/1 kV, IEC 60502-1; VD ≈ 3.1 % at 232 A"),
- ("6. Earthing cables", "16 / 25 mm² Cu G/Y; ACCP to MET via C3 steel-wire armour, glands earthed at both ends (IEC 60364-5-54 adiabatic check)"),
+ ("5. AC cables", "C1, C2: 4C × 50 mm² Cu XLPE; C3: 4 × 1C × 120 mm² Cu XLPE/LSHF 0.6/1 kV ≈ 300 m (Tororo PV spares), single cores in trefoil, same duct, non-magnetic gland plates; VD ≈ 5.9 % at 232 A"),
+ ("6. Earthing cables", "16 / 25 mm² Cu G/Y; E3 ACCP to MET 1C × 70 mm² Cu G/Y ≈ 300 m run with C3 (single cores unarmoured; IEC 60364-5-54 Table 54.2)"),
  ("7. DC SPD (per string)", "Type 2, Ucpv 1100 V DC, In 20 kA, Imax 40 kA, Up ≤ 4.0 kV, IEC 61643-31"),
  ("8. DC isolator (per string)", "2-pole, 1200 V DC, 32 A, DC-PV2, IEC 60947-3, IP66 enclosure"),
  ("9. AC SPD (ACCP)", "Type 2, 4P (3P+N), Uc 320 Vac, In 20 kA, Imax 40 kA, Up ≤ 1.5 kV, IEC 61643-11"),
- ("10. AC protection", "Inverter MCCB 4P 160 A (Ir 140 A); ACCP Q1/Q2 MCCB 4P 160 A (Ir 140 A); Q3 switch-disconnector 4P 400 A. Q5 = existing Masterpact NW10 H1 ACB used as solar incomer, 1000 A sensor set at Ir 400 A (minimum); C3 4C × 240 mm² is rated above 400 A installed."),
- ("11. Solar system", "PV capacity 185.38 kWp DC; inverter capacity 2 × 80 kW = 160 kW AC; DC/AC 1.16"),
+ ("10. AC protection", "Inverter MCCB 4P 160 A (Ir 140 A); ACCP Q1/Q2 MCCB 4P 160 A (Ir 140 A); Q3 switch-disconnector 4P 400 A. Q5 = existing Masterpact NW10 H1 ACB used as solar incomer, 1000 A sensor set at Ir 400 A (minimum); C3 Iz ≈ 299 A (single cores, duct) is above the 267 A inverter maximum, so C3 cannot be overloaded; Q5 gives short-circuit protection."),
+ ("11. Solar system", "PV capacity 164.45 kWp DC; inverter capacity 2 × 80 kW = 160 kW AC; DC/AC 1.03"),
  ("12.", "Cable lengths indicative; confirm on site. Verify MLVS spare way, fault level and busbar rating before installation."),
 ]
 y = 84
@@ -237,7 +237,7 @@ for i, (c, t) in enumerate(legend):
 TY = 815
 R(NX, TY, NW, 335, BLK, 1.4, "#fff", 10)
 rows = [("Firm name & address", "NileSun Power Ltd, Kampala, Uganda", 46),
-        ("Project name & address", "185.4 kWp Rooftop Solar PV – Kampala Marriott Hotel, mezzanine roof, Kampala", 58),
+        ("Project name & address", "164.45 kWp Rooftop Solar PV – Kampala Marriott Hotel, mezzanine roof, Kampala", 58),
         ("Client", "Kampala Marriott Hotel", 34),
         ("Drawing title", "Single line diagram – PV system & grid connection", 46)]
 yy = TY
@@ -245,7 +245,7 @@ for lab, val, hh in rows:
     L(NX, yy, NX + NW, yy); T(NX + 8, yy + 13, lab, 7.5, color="#555")
     for k, line in enumerate(textwrap.wrap(val, 44)): T(NX + 8, yy + 27 + k * 11, line, 8.5, weight="bold", color="#1f3f8f" if lab.startswith("Firm") else "#000")
     yy += hh
-cells = [("Drawn by", "Mahil Fernando"), ("Drawing No", "PV-SLD-D18102-005"), ("Revision", "A"), ("Issue date", "09/11/2026"), ("Scale / size", "NTS / A3")]
+cells = [("Drawn by", "Mahil Fernando"), ("Drawing No", "PV-SLD-D18102-005"), ("Revision", "B"), ("Issue date", "17/12/2026"), ("Scale / size", "NTS / A3")]
 for lab, val in cells:
     L(NX, yy, NX + NW, yy); L(NX + 90, yy, NX + 90, yy + 22)
     T(NX + 8, yy + 15, lab, 8); T(NX + 98, yy + 15, val, 8.5, weight="bold"); yy += 22
