@@ -81,7 +81,7 @@ for col, h in zip("ABCDEF", ["No.", "Scope of supply & works", "", "Qty", "Unit"
     c.alignment = Alignment(horizontal="center", vertical="center")
 ws.merge_cells(f"B{r}:C{r}"); ws.row_dimensions[r].height = 18; r += 1
 items = [("PV modules – LONGi 550 Wp bifacial mono (Tier-1)", "299", "nos"),
-         ("String inverters – 80 kW, 1100 V, multi-MPPT", "2", "nos"),
+         ("String inverters – Huawei SUN2000, 80 kW, 1100 V, multi-MPPT", "2", "nos"),
          ("Ballasted aluminium mounting structure, 10° tilt", "1", "lot"),
          ("DC system – PV cable, connectors, string isolators, cable tray", "1", "lot"),
          ("AC system – AC combiner panel, MCCBs, cabling to main LV switchboard", "1", "lot"),
