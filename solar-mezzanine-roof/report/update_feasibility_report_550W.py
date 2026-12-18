@@ -1,5 +1,5 @@
 """Rev C of the feasibility report: 299 x 550 W (164.45 kWp), site measurements (Dec 2026), user's cost edits
-(AC system lump sum with 4 x 1C 120 mm2 Cu XLPE/LSHF cable from Tororo spares). Annexes removed.
+(AC system lump sum with 4 x 1C 120 mm2 Cu XLPE/LSHF cable from Tororo spares). Annexes 1-5 (no quotation / PVsyst annex).
 Keeps the user's own Rev B edits (BOQ "Other"/"Sub Total" rows, sensitivity labels).
 Usage: python3 update_feasibility_report_550W.py <in.docx> <out.docx> <image_dir>
 image_dir (report/feas_images) holds image6_new.png (1P section), image7_new.png (2P section), image8_new.png (block diagram)."""
@@ -90,7 +90,7 @@ for row in table_with("Item").rows:
 set_par(par_starting("Year-1 generation"), f"Year-1 generation\t{g1:,.0f} kWh, on average {g1/12:,.0f} kWh/month and {g1/365:,.0f} kWh/day")
 set_par(par_starting("25-year generation"), f"25-year generation\t{F['gen25']/1000:,.0f} MWh*")
 set_par(par_starting("share of hotel uses"), f"share of hotel uses          100 %, {share*100:.1f} % of annual consumption")
-set_par(par_starting("Source: PVsyst"), f"Source: PVsyst V8.1.8 simulation (P50, Meteonorm 9.0 weather, performance ratio 85.4 %, specific yield {g1/KWP:,.0f} kWh/kWp), run for 185.38 kWp and scaled to {KWP:.2f} kWp (299 × 550 W). Output is highest from January to March and lowest in June.")
+set_par(par_starting("Source: PVsyst"), f"Source: PVsyst V8.1.8 simulation (P50, Meteonorm 9.0 weather, performance ratio 85.4 %, specific yield {g1/KWP:,.0f} kWh/kWp), run for 185.38 kWp and scaled to {KWP:.2f} kWp (299 × 550 W) – Annex 6. Output is highest from January to March and lowest in June.")
 months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 mm = F["pvsyst_monthly"]
 def chart(fmt, w_in, h_in, dpi):
@@ -192,9 +192,9 @@ for row in table_with("Option").rows:
 # ---- assumptions ----
 rep("(291,051 kWh/yr)", f"({g1:,.0f} kWh/yr, scaled from the 185.38 kWp PVsyst run)")
 
-# ---- remove annexes ----
-ps = d.paragraphs
-i = [k for k, p in enumerate(ps) if p.text.strip() == "Annexes"][0]
-j = [k for k, p in enumerate(ps) if p.text.strip().startswith("7.PVsyst")][0]
-for p in ps[i - 1:j + 1]: p._p.getparent().remove(p._p)
+# ---- annexes 1-5 (client, 18-Dec-2026): drop 6 (quotation); PVsyst becomes Annex 6 ----
+for p in list(d.paragraphs):
+    if p.text.strip().startswith("6.Quotation"): p._p.getparent().remove(p._p)
+rep("7.PVsyst Simulation Report", "6.PVsyst Simulation Report (185.38 kWp run; yield scaled to 164.45 kWp)")
+rep("4.Data Sheet of Solar Module", "4.Data Sheet of Solar Module (LONGi Hi-MO 5 LR5-72HBD 550 W)")
 d.save(sys.argv[2]); print("saved", sys.argv[2])

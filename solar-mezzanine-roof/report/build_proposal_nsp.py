@@ -120,9 +120,9 @@ genchart = f'<svg viewBox="0 0 680 108" class="chart">{"".join(s)}</svg>'
 page(3, "SYSTEM DESIGN", f'''
 {H("2. Equipment Schedule (Bill of Materials)")}
 {tbl([["#", "Item", "Specification", "Qty", "UoM"],
-      ["1", "Solar panels", "LONGi Hi-MO 5 LR5-72HBD-550M, 550 Wp mono bifacial, 2256 × 1133 × 35 mm", "299", "pcs"],
-      ["2", "String inverters", "Sigenergy Sigen PV 80M1, 80 kW three-phase, 1100 V DC, with monitoring", "2", "pcs"],
-      ["3", "Mounting structure", "Enerack ballasted aluminium system, 10° tilt, 6 × 2P + 1 × 1P tables, no roof penetration", "1", "system"],
+      ["1", "Solar panels", "LONGi Hi-MO 5 LR5-72HBD-550M, 550 Wp mono bifacial, 2256 × 1133 × 35 mm (Annex 4)", "299", "pcs"],
+      ["2", "String inverters", "Sigenergy Sigen PV 80M1, 80 kW three-phase, 1100 V DC, with monitoring (Annex 3)", "2", "pcs"],
+      ["3", "Mounting structure", "Enerack ballasted aluminium system, 10° tilt, 6 × 2P + 1 × 1P tables, no roof penetration (Annex 5)", "1", "system"],
       ["4", "DC protection", "DC isolator units (2-pole 1000 V 32 A) + DC SPD Type II – 1 each per string", "16+16", "pcs"],
       ["5", "AC combiner panel", "MCCBs 2 × 160 A (inverter incomers), 400 A roof isolator, AC SPD Type II", "1", "set"],
       ["6", "Grid connection", "Connection to the existing Masterpact NW10 H1 solar incomer on the main LV switchboard", "1", "set"],
@@ -136,7 +136,7 @@ page(3, "SYSTEM DESIGN", f'''
 {tbl([["Inverters", "Value"], ["INV-01", "152 panels = 83.6 kWp, 8 strings × 19"], ["INV-02", "147 panels = 80.9 kWp, 3 × 19 + 5 × 18"],
       ["AC output", "2 × 80 kW, 400 V 3N~"], ["Connection", "AC combiner → MLVS via riser"]], widths=[38, 62])}</div>
 {H("4. Estimated Energy Generation")}
-<p class="small">PVsyst V8.1.8 simulation (P50, Meteonorm 9.0, PR 85.4 %), scaled to 164.45 kWp. Annual total <b>{gen1:,.0f} kWh</b> (≈ {gen1/164.45:,.0f} kWh/kWp).</p>{genchart}''')
+<p class="small">PVsyst V8.1.8 simulation (P50, Meteonorm 9.0, PR 85.4 %, Annex 6), scaled to 164.45 kWp. Annual total <b>{gen1:,.0f} kWh</b> (≈ {gen1/164.45:,.0f} kWh/kWp).</p>{genchart}''')
 
 # ---------------- page 4: plan + site ----------------
 page(4, "PLAN VIEWS", f'''
@@ -144,7 +144,7 @@ page(4, "PLAN VIEWS", f'''
 <p class="small">The 299 panels are placed on the mezzanine roof on 7 Enerack
 ballast tables at 10° tilt with 800 mm service aisles. INV-01 feeds tables T1–T4 (part), INV-02 feeds T4 (part)–T7. The inverter station and AC
 combiner panel sit at the south-east corner; the AC cable runs to the main LV switchboard via the building riser.</p>
-<div class="fig"><img src="{PLAN}" style="max-height:178mm"/><div class="cap">Proposed solar installation – Kampala Marriott Hotel, mezzanine roof (0°18'11.34"N, 32°35'13.76"E).</div></div>''')
+<div class="fig"><img src="{PLAN}" style="max-height:178mm"/><div class="cap">Proposed solar installation – Kampala Marriott Hotel, mezzanine roof (0°18'11.34"N, 32°35'13.76"E). Full drawing in Annex 2.</div></div>''')
 
 # ---------------- page 5: energy use / TOU ----------------
 tr = fin["tou_rows"]; ph = fin["hourly"]
@@ -265,6 +265,14 @@ page(9, "FINANCIAL SUMMARY", f'''
      [[(f"{t+1e-9:.4f} (base)" if abs(t-tar) < 1e-9 else f"{t:.4f}" if t not in (0.04, 0.06, 0.07, 0.10, 0.12) else f"{t:.2f}"), f"{s1:,.0f}", f"{p:.1f}", f"{i*100:.1f} %", f"{n:,.0f}"] for t, s1, p, i, n in sens], cls="num hl3 tight", widths=[24, 20, 18, 16, 22])}
 <p class="small">The project remains attractive over a wide tariff range. The break-even tariff (NPV = 0 at 10 %) is about
 <b>USD {fin['breakeven']:.4f}/kWh</b> – roughly {round((1-fin['breakeven']/tar)*100)} % below today's shoulder tariff. Other rows: with the 40 % energy rebate = USD {fin['scen']['rebate']:.4f}; VAT not recoverable = USD {fin['scen']['novat']:.4f}.</p>
+{H("Annexes")}
+{tbl([["Annex", "Title", "Page"],
+      ["Annex 1", "Single-line diagram – PV system &amp; grid connection", "10"],
+      ["Annex 2", "Solar PV layout – mezzanine roof", "11"],
+      ["Annex 3", "Data sheet – Sigenergy Sigen PV inverter (80 kW)", "12–13"],
+      ["Annex 4", "Data sheet – LONGi Hi-MO 5 LR5-72HBD 550 W bifacial solar module", "14–15"],
+      ["Annex 5", "PV structural drawing – Enerack ballast system", "16–17"],
+      ["Annex 6", "PVsyst simulation report – P50 yield (185.38 kWp run, scaled to 164.45 kWp)", "18–24"]], cls="tight", widths=[14, 74, 12])}
 {H("Next Steps")}
 <ol class="steps"><li>Review of this proposal and clarification meeting with the hotel's engineering team.</li>
 <li>Detailed design from the site survey (Dec 2026): duct position, cable route and inverter location.</li>
