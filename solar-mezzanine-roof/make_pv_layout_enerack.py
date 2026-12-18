@@ -14,7 +14,7 @@ from ezdxf.enums import TextEntityAlignment
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ---------------- module & Enerack structure ----------------
-MOD_L, MOD_W, MOD_P = 2278, 1134, 550        # Jinko Tiger Neo 550 W (JKM550N-72HL4-BDV)
+MOD_L, MOD_W, MOD_P = 2256, 1133, 550        # LONGi Hi-MO 5 LR5-72HBD-550M
 TILT = 10
 GAP = 20
 N_COLS = 23
@@ -22,7 +22,7 @@ RAIL_LEN = 8 * 3000 + 2630                    # 26,630
 RAIL_OH_START = 50                            # rail start -> first module edge
 FRAME_FIRST, FRAME_PITCH, N_FRAMES = 315, 2600, 11
 c = math.cos(math.radians(TILT))
-R1, R2 = round(MOD_L * 491 / 2382), round(MOD_L * 1891 / 2382)   # clamp rails at the same share of module length (confirm with Enerack/Jinko)
+R1, R2 = round(MOD_L * 491 / 2382), round(MOD_L * 1891 / 2382)   # clamp rails at the same share of module length (confirm with Enerack/LONGi)
 
 TYPES = {
     # slope offsets measured from the module LOW edge
@@ -184,9 +184,9 @@ svg_items.append(("text", "trlab", (ROOF_W + 500, -15350, "DC cable tray (east c
 cx3 = x_acc + ACCP_W / 2
 svg_items.append(("line", "c3", (cx3, EQ_Y - ACCP_D, cx3, BUILD)))      # sheet only; DXF gets the real cables below
 line(cx3, -50000, ROOF_W + 400, -50000, "PV-TEXT", "leader")
-svg_items.append(("text", "c3lab", (ROOF_W + 500, -49700, "C3 4C×240 mm² Al XLPE/SWA")))
+svg_items.append(("text", "c3lab", (ROOF_W + 500, -49700, "C3 4 × 1C × 120 mm² Cu XLPE/LSHF")))
 svg_items.append(("text", "c3lab", (ROOF_W + 500, -50900, "to MLVS via riser")))
-svg_items.append(("text", "c3lab", (ROOF_W + 500, -52100, "(≈ 200 m, armour = PE, route TBC)")))
+svg_items.append(("text", "c3lab", (ROOF_W + 500, -52100, "(≈ 300 m trefoil + 1C 70 mm² PE, route TBC)")))
 rect(SET_W, -SET_EDGE, ROOF_W - SET_E, UPPER_BOT + SET_EDGE, "PV-SETBACK", "set")
 rect(SET_W, LOWER_TOP - SET_EDGE, ROOF_W - SET_E, LOWER_LIMIT, "PV-SETBACK", "set")
 for (a, b, name) in OBS:
@@ -271,7 +271,7 @@ for name, xi, ydrop, xin in (("C1", x_inv1 + INV_W / 2, EQ_Y - 700, xa + 200), (
 # AC: C3 ACCP → riser → MLVS (4C × 120 mm² XLPE/SWA)
 c3x = xa + 550
 pl([(c3x, EQ_Y - ACCP_D), (c3x, BUILD), (c3x, BUILD - 800)], "PV-CABLE-AC-C3", 60)
-tagtxt("C3 4C×240 mm² Al XLPE/SWA → riser → MLVS Q5 NW10 H1 solar incomer (≈200 m TBC)", (c3x + 250, -47000), 220, 90)
+tagtxt("C3 4 × 1C × 120 mm² Cu XLPE/LSHF trefoil + E3 1C 70 mm² PE → riser → MLVS Q5 NW10 H1 solar incomer (≈300 m TBC)", (c3x + 250, -47000), 220, 90)
 
 # EARTH: array bonding 16 mm² along each table, 35 mm² spine in tray, E1/E2 25 mm², E3 70 mm²
 for ym in table_mid:

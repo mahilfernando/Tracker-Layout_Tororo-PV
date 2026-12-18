@@ -57,8 +57,8 @@ merge(r, "A", "F", "Commercial Proposal & Quotation – Rooftop Solar PV System"
       None, Alignment(horizontal="center", vertical="center"), 34); r += 1
 merge(r, "A", "F", "EPC supply, installation and commissioning · 164.45 kWp grid-tied",
       font(bold=True, size=8.5, color="5B6673"), BAND, Alignment(horizontal="center", vertical="center"), 15); r += 1
-kv("Quotation No.:", "Q-KMH-PV-2026-001", "Date:", "17-12-2026")
-kv("Revision:", "B", "Valid until:", "16-01-2027 (30 days)")
+kv("Quotation No.:", "Q-KMH-PV-2026-001", "Date:", "18-12-2026")
+kv("Revision:", "B", "Valid until:", "17-01-2027 (30 days)")
 
 # ---------------- 1. project ----------------
 section("1. Project Details")
@@ -80,7 +80,7 @@ for col, h in zip("ABCDEF", ["No.", "Scope of supply & works", "", "Qty", "Unit"
     c.font = font(bold=True, size=9, color=NAVY); c.fill = PatternFill("solid", fgColor=BAND); c.border = BOX
     c.alignment = Alignment(horizontal="center", vertical="center")
 ws.merge_cells(f"B{r}:C{r}"); ws.row_dimensions[r].height = 18; r += 1
-items = [("PV modules – 550 Wp bifacial N-type TOPCon (Tier-1)", "299", "nos"),
+items = [("PV modules – LONGi 550 Wp bifacial mono (Tier-1)", "299", "nos"),
          ("String inverters – 80 kW, 1100 V, multi-MPPT", "2", "nos"),
          ("Ballasted aluminium mounting structure, 10° tilt", "1", "lot"),
          ("DC system – PV cable, connectors, string isolators, cable tray", "1", "lot"),
@@ -99,15 +99,15 @@ for i, (d, q, u) in enumerate(items, start=1):
     ws.row_dimensions[r].height = 16
     r += 1
 ws.merge_cells(f"F{first}:F{r-1}")
-c = ws[f"F{first}"]; c.value = 102887; c.number_format = '"USD "#,##0'
+c = ws[f"F{first}"]; c.value = 107060; c.number_format = '"USD "#,##0'
 c.font = font(bold=True, size=16, color=ACC); c.alignment = Alignment(horizontal="center", vertical="center")
 for rr in range(first, r): ws[f"F{rr}"].border = BOX
 merge(r, "A", "E", "TOTAL TURNKEY EPC PRICE (excluding VAT and other applicable taxes)", font(bold=True, size=10),
       BAND, Alignment(horizontal="right", vertical="center", indent=1), 20)
-ws[f"F{r}"] = 102887; ws[f"F{r}"].number_format = '"USD "#,##0'; ws[f"F{r}"].font = font(bold=True, size=11, color=NAVY)
+ws[f"F{r}"] = 107060; ws[f"F{r}"].number_format = '"USD "#,##0'; ws[f"F{r}"].font = font(bold=True, size=11, color=NAVY)
 ws[f"F{r}"].fill = PatternFill("solid", fgColor=BAND); ws[f"F{r}"].border = BOX; ws[f"F{r}"].alignment = Alignment(horizontal="center", vertical="center")
 r += 1
-merge(r, "A", "F", "Amount in words: one hundred two thousand eight hundred eighty-seven US dollars only.",
+merge(r, "A", "F", "Amount in words: one hundred seven thousand sixty US dollars only.",
       font(italic=True, size=8.5, color="5B6673"), None, None, 15); r += 1
 
 # ---------------- 5. commercial terms ----------------
@@ -139,7 +139,7 @@ merge(r, "A", "C", "For Nile Sun Power Limited", font(bold=True, size=9), border
 merge(r, "D", "F", "Accepted by Client (Kampala Marriott Hotel)", font(bold=True, size=9), border=False); r += 3
 merge(r, "A", "C", "Mahil Fernando", font(size=9), border=False)
 merge(r, "D", "F", "Name / signature / stamp", font(size=9, color="5B6673"), border=False); r += 1
-merge(r, "A", "C", "2026.12.17", font(size=9), border=False); r += 1
+merge(r, "A", "C", "2026.12.18", font(size=9), border=False); r += 1
 ws.page_setup.paperSize = ws.PAPERSIZE_A4; ws.page_setup.orientation = "portrait"
 ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 1; ws.sheet_properties.pageSetUpPr.fitToPage = True
 ws.page_margins.left = ws.page_margins.right = 0.4; ws.page_margins.top = ws.page_margins.bottom = 0.4

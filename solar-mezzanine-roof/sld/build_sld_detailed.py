@@ -1,7 +1,7 @@
 """Detailed string-level SLD (contractor style): every string with DC SPD + DC isolator, inverters, AC combiner,
 MLVS, UEDCL supply, earthing, general notes/specs and title block.
 Run: python3 build_sld_detailed.py && node sld_detailed_pdf.js  -> PV_SLD_Detailed.svg / .pdf / .png
-Equipment per supplied data sheets: Jinko Tiger Neo JKM550N-72HL4-BDV 550 W; Sigenergy Sigen PV 80M1.
+Equipment per supplied data sheets: LONGi Hi-MO 5 LR5-72HBD-550M 550 W; Sigenergy Sigen PV 80M1.
 """
 import os
 from html import escape
@@ -71,7 +71,7 @@ def earth(x, y):
 R(10, 10, W - 20, H - 20, BLK, 2.2, "#fff")
 R(30, 30, W - 60, H - 60, BLK, 1.2)
 T(50, 58, "SINGLE LINE DIAGRAM – 164.45 kWp GRID-TIED ROOFTOP SOLAR PV SYSTEM", 15, weight="bold")
-T(50, 76, "Kampala Marriott Hotel – mezzanine roof  ·  299 × 550 Wp (Jinko Tiger Neo)  ·  2 × 80 kW (Sigenergy Sigen PV 80M1)  ·  400 V 3N~ 50 Hz", 10, color="#333")
+T(50, 76, "Kampala Marriott Hotel – mezzanine roof  ·  299 × 550 Wp (LONGi Hi-MO 5)  ·  2 × 80 kW (Sigenergy Sigen PV 80M1)  ·  400 V 3N~ 50 Hz", 10, color="#333")
 
 # ------------------------------------------------------------------ PV arrays + DC side
 INV = [dict(name="Inverter - 01", n=152, kwp="83.60", strings=[19] * 8, top=100),
@@ -204,8 +204,8 @@ T(NX + NW / 2, 60, "General Notes", 12, "middle", "bold")
 L(NX + 10, 68, NX + NW - 10, 68)
 notes = [
  ("", "This diagram shows the electrical schematic of the 164.45 kWp grid-tied solar PV system (no battery)."),
- ("1. PV modules", "Jinko Tiger Neo JKM550N-72HL4-BDV, 550 Wp N-type bifacial, 2278 × 1134 × 30 mm; Voc 50.27 V, Isc ≈ 13.98 A, Vmp 41.58 V, Imp 13.23 A"),
- ("2. Strings", "INV-01: 8 × 19 = 152 (83.60 kWp); INV-02: 3 × 19 + 5 × 18 = 147 (80.85 kWp). Max string Voc ≈ 986 V (cold) < 1100 V"),
+ ("1. PV modules", "LONGi Hi-MO 5 LR5-72HBD-550M, 550 Wp mono bifacial, 2256 × 1133 × 35 mm; Voc 49.80 V, Isc 13.99 A, Vmp 41.95 V, Imp 13.12 A"),
+ ("2. Strings", "INV-01: 8 × 19 = 152 (83.60 kWp); INV-02: 3 × 19 + 5 × 18 = 147 (80.85 kWp). Max string Voc ≈ 979 V (cold) < 1100 V"),
  ("3. Inverters", "2 × Sigenergy Sigen PV 80M1, 80 kW, 400 V 3N~; max AC current 133.7 A; 2 strings per MPPT (max 40 A/MPPT)"),
  ("4. DC cables", "1C × 4 mm² Cu H1Z2Z2-K, 1.5 kV DC, IEC 62930 / EN 50618, UV resistant"),
  ("5. AC cables", "C1, C2: 4C × 50 mm² Cu XLPE; C3: 4 × 1C × 120 mm² Cu XLPE/LSHF 0.6/1 kV ≈ 300 m (Tororo PV spares), single cores in trefoil, same duct, non-magnetic gland plates; VD ≈ 5.9 % at 232 A"),

@@ -7,7 +7,7 @@ plan = open(os.path.join(HERE, "PV_Layout_Enerack_10deg.svg")).read()
 TILT = 10; c, s = math.cos(math.radians(TILT)), math.sin(math.radians(TILT))
 
 def section(rows, front_off, span, front_h, rails, label):
-    L, G = 2278, 20
+    L, G = 2256, 20
     sl = rows * L + (rows - 1) * G
     k = 0.07                                         # px/mm
     ox, base = 30, 150
@@ -38,8 +38,8 @@ def section(rows, front_off, span, front_h, rails, label):
     g += f'<text class="sh" x="{X(-200)}" y="20">{label}</text>'
     return f'<svg viewBox="0 0 {X(4711+1300):.0f} 200" class="secsvg">{g}</svg>'
 
-sec2 = section(2, 300, 3402, 595, [469, 1808, 2767, 4106], "SECTION A – 2P TABLE (2 × 23 modules)")
-sec1 = section(1, 200, 1136, 200, [469, 1808], "SECTION B – 1P TABLE (1 × 23 modules)")
+sec2 = section(2, 300, 3402, 595, [465, 1791, 2741, 4067], "SECTION A – 2P TABLE (2 × 23 modules)")
+sec1 = section(1, 200, 1136, 200, [465, 1791], "SECTION B – 1P TABLE (1 × 23 modules)")
 
 html = f"""<!doctype html><html><head><meta charset="utf-8"><title>PV Layout – Enerack</title>
 <style>
@@ -123,7 +123,7 @@ td.r {{ text-align:right; }}
  </div>
  <div class="box"><h4>DESIGN DATA</h4>
   <table>
-  <tr><td>Module</td><td>Jinko Tiger Neo 550 Wp N-type bifacial, 2278 × 1134 × 30 mm</td></tr>
+  <tr><td>Module</td><td>LONGi Hi-MO 5 LR5-72HBD-550M, 550 Wp mono bifacial, 2256 × 1133 × 35 mm</td></tr>
   <tr><td>Structure</td><td>Enerack ballast, dwg EPJ-26110401 V1.0</td></tr>
   <tr><td>Tilt / wind / snow</td><td>10° / 35 m/s / 0 kN/m²</td></tr>
   <tr><td>Rails</td><td>R80, 8 × 3000 + 2630 = 26,630 mm per line</td></tr>
@@ -143,8 +143,8 @@ td.r {{ text-align:right; }}
   <tr><td colspan="2" class="big">ROOFTOP SOLAR PV LAYOUT</td></tr>
   <tr><td>Project</td><td>Marriott Hotel – Mezzanine Roof</td></tr>
   <tr><td>Client</td><td>Kampala Marriott Hotel</td></tr>
-  <tr><td>Drawing No.</td><td>PV-LAY-D18102-002 &nbsp; Rev D</td></tr>
-  <tr><td>Date / Scale</td><td>17 December 2026 · NTS (A3)</td></tr>
+  <tr><td>Drawing No.</td><td>PV-LAY-D18102-002 &nbsp; Rev E</td></tr>
+  <tr><td>Date / Scale</td><td>18 December 2026 · NTS (A3)</td></tr>
  </table></div>
 </div></div></body></html>"""
 open(os.path.join(HERE, "PV_Layout_Enerack_10deg.html"), "w").write(html)

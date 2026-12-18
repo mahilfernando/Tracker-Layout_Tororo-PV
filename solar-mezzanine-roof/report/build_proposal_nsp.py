@@ -10,7 +10,7 @@ mon = json.load(open(os.path.join(HERE, "monthly.json")))
 tou = json.load(open(os.path.join(HERE, "tou.json")))
 
 NAVY, GRN, ORG, ORG2, INK, MUT, CARD, LINE = "#1f3f8f", "#3c9a46", "#f4a522", "#f6c560", "#222", "#6b7480", "#eef2f8", "#cfd6e0"
-REF, DATE, VALID = "NSP-261217-KMH", "17-Dec-2026", "16-Jan-2027"
+REF, DATE, VALID = "NSP-261218-KMH", "18-Dec-2026", "17-Jan-2027"
 TITLE = "164.45 kWp Grid-Tied Rooftop Solar PV System"
 FOOT = "164.45 kWp Rooftop Solar PV – Kampala Marriott Hotel  |  NileSun Power Ltd"
 
@@ -99,7 +99,7 @@ page(2, "TECHNICAL &amp; COMMERCIAL PROPOSAL", f'''
 {H("1. Executive Summary")}
 <p>NileSun Power Ltd is pleased to submit this proposal for the design, supply, installation and commissioning of a
 <b>164.45 kWp grid-tied rooftop solar PV system</b> on the mezzanine roof of the <b>Kampala Marriott Hotel</b>:
-<b>299 × 550 W N-type bifacial solar panels</b> on a ballasted aluminium structure at 10° tilt, with
+<b>299 × 550 W LONGi bifacial solar panels</b> on a ballasted aluminium structure at 10° tilt, with
 <b>two 80 kW three-phase string inverters</b> connected to the hotel's main LV switchboard.</p>
 <p>The array generates about <b>{gen1:,.0f} kWh per year</b> (approx. {gen1/365:,.0f} kWh/day). The hotel used 981,901 kWh
 in October 2026 (UEDCL bill), so every solar kWh is used on site and directly reduces grid purchases. At the UEDCL shoulder
@@ -109,7 +109,7 @@ tariff of UGX 357/kWh (≈ USD {tar+1e-9:.4f}/kWh at UGX 4,100/USD) this saves a
 {H("Key Benefits")}
 <ul class="dots"><li>Lower bills: solar energy covers part of the hotel's daytime load at USD {lcoe:.3f}/kWh versus USD {tar:.3f}/kWh from the grid.</li>
 <li>Fast payback ({pb:.1f} years) and {usd(sav25)} savings over 25 years.</li>
-<li>Long life: Jinko Tiger Neo N-type bifacial panels (12-year product, 30-year power warranty); remote monitoring of generation and savings.</li></ul>''')
+<li>Long life: LONGi Hi-MO 5 bifacial panels (12-year product, 30-year power warranty); remote monitoring of generation and savings.</li></ul>''')
 
 # ---------------- page 3: equipment, array, generation ----------------
 mk = fin["pvsyst_monthly"]   # PVsyst E_Grid, P50
@@ -120,7 +120,7 @@ genchart = f'<svg viewBox="0 0 680 108" class="chart">{"".join(s)}</svg>'
 page(3, "SYSTEM DESIGN", f'''
 {H("2. Equipment Schedule (Bill of Materials)")}
 {tbl([["#", "Item", "Specification", "Qty", "UoM"],
-      ["1", "Solar panels", "Jinko Tiger Neo JKM550N-72HL4-BDV 550 Wp N-type bifacial, 2278 × 1134 × 30 mm", "299", "pcs"],
+      ["1", "Solar panels", "LONGi Hi-MO 5 LR5-72HBD-550M, 550 Wp mono bifacial, 2256 × 1133 × 35 mm", "299", "pcs"],
       ["2", "String inverters", "Sigenergy Sigen PV 80M1, 80 kW three-phase, 1100 V DC, with monitoring", "2", "pcs"],
       ["3", "Mounting structure", "Enerack ballasted aluminium system, 10° tilt, 6 × 2P + 1 × 1P tables, no roof penetration", "1", "system"],
       ["4", "DC protection", "DC isolator units (2-pole 1000 V 32 A) + DC SPD Type II – 1 each per string", "16+16", "pcs"],
@@ -232,7 +232,7 @@ page(7, "FINANCIAL ANALYSIS", f'''
 <p class="small">No O&amp;M or inverter-replacement cost is included. Values in brackets are negative (investment not yet recovered).</p>''')
 
 # ---------------- page 8: quotation + financial summary ----------------
-items = [("PV modules – Jinko Tiger Neo 550 Wp bifacial N-type", "299", "nos"), ("String inverters – Sigenergy Sigen PV 80M1, 80 kW, 1100 V", "2", "nos"),
+items = [("PV modules – LONGi Hi-MO 5 550 Wp bifacial", "299", "nos"), ("String inverters – Sigenergy Sigen PV 80M1, 80 kW, 1100 V", "2", "nos"),
          ("Ballasted aluminium mounting structure, 10° tilt", "1", "lot"), ("DC system – PV cable, connectors, string isolators, cable tray", "1", "lot"),
          ("AC system – AC combiner panel, MCCBs, cabling to main LV switchboard", "1", "lot"), ("Remote monitoring via inverter cloud portal", "1", "set"),
          ("Earthing &amp; lightning protection integration", "1", "lot"), ("Installation, testing &amp; commissioning", "1", "lot"),
@@ -247,7 +247,7 @@ page(8, "QUOTATION", f'''
 <table class="t q"><colgroup><col style="width:5%"/><col style="width:58%"/><col style="width:8%"/><col style="width:8%"/><col style="width:21%"/></colgroup>
 <tr><th>#</th><th>Scope of supply &amp; works</th><th>Qty</th><th>Unit</th><th>Price (USD)</th></tr>{qrows}
 <tr class="tot"><td></td><td>TOTAL TURNKEY EPC PRICE (excluding VAT and other applicable taxes)</td><td></td><td></td><td>{usd(capex)}</td></tr></table>
-<p class="small">Equivalent to USD {capex/164450:.2f} per Wp. Amount in words: One hundred two thousand eight hundred eighty-seven US Dollars only.</p>
+<p class="small">Equivalent to USD {capex/164450:.2f} per Wp. Amount in words: One hundred seven thousand sixty US Dollars only.</p>
 {tbl([["Payment terms", "75 % advance with PO · 25 % on commissioning"],
       ["Delivery", "Equipment 8–10 weeks from PO and advance; installation &amp; commissioning ≈ 4 weeks after delivery"],
       ["Taxes", "VAT, withholding tax and statutory levies excluded – charged as applicable"],

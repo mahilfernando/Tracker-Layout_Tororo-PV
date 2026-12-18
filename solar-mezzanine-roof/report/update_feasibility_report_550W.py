@@ -58,17 +58,16 @@ def par_starting(s):
 # ---- document control ----
 for row in table_with("Document No.").rows:
     k = row.cells[0].text.strip()
-    if k == "Revision": set_cell(row.cells[1], "C – 550 W modules, site measurements, updated costing")
-    if k == "Date": set_cell(row.cells[1], "17 December 2026")
+    if k == "Revision": set_cell(row.cells[1], "Revision B")
+    if k == "Date": set_cell(row.cells[1], "18 December 2026")
     if k == "System capacity": set_cell(row.cells[1], f"{KWP:.2f} kWp DC / 160 kW AC, grid-tied")
 t = table_with("Rev")
-for rev, date, desc in (("B", "9/11/2026", "Updated costing and financials"),
-                        ("C", "17/12/2026", "550 W modules, site measurements, updated costing; annexes removed")):
+for rev, date, desc in (("B", "9/11/2026", "Updated cables Costing and financials"),):   # client's wording (Dec 2026)
     new = copy.deepcopy(t.rows[-1]._tr); t._tbl.append(new)
     cells = t.rows[-1].cells
     set_cell(cells[0], rev); set_cell(cells[1], date); set_cell(cells[2], desc)
 
-rep("2026.11.04", "2026.12.17")
+rep("2026.11.04", "2026.12.18")
 # ---- executive summary ----
 rep("Phase 1: Proceed with the 185.4 kWp", f"Phase 1: Proceed with the {KWP:.2f} kWp")
 t = d.tables[3]
@@ -80,7 +79,7 @@ for p in all_pars():
             if "USD/Wp" in r.text: r.text = r.text.split("(")[0] + f"({capex/WP:.2f} USD/Wp)"
 for row in table_with("Item").rows:
     k = row.cells[0].text.strip()
-    v = {"Plant capacity": f"{KWP:.2f} kWp", "Modules": "299 × 550 Wp (13 rows of 23 solar modules)",
+    v = {"Plant capacity": f"{KWP:.2f} kWp", "Modules": "299 × LONGi 550 Wp (13 rows of 23 solar modules)",
          "Year-1 generation": f"{g1/1000:.0f} MWh ({share*100:.1f}% of annual consumption) – PVsyst P50",
          "Year-1 savings": usd(y1), "Total project cost": usd(capex), "Simple payback": f"{pb:.1f} years",
          "Project IRR": f"{irr*100:.1f}%", "NPV (25 years at 10%)": usd(npv), "Cost of solar energy (LCOE)": f"{lcoe:.3f} USD/kWh",
@@ -138,7 +137,7 @@ set_par(par_starting("AC combiner panel →"), "AC combiner panel → 4 × 1C ×
 
 # ---- BOQ ----
 t = table_with("No.")
-rows = {"Supply of PV modules": ("Supply of PV modules, 550 Wp (299 Nos Modules)", f"{KWP:.2f} kWp", f"{B[4]/WP:.3f}", B[4]),
+rows = {"Supply of PV modules": ("Supply of LONGi PV modules, 550 Wp (299 Nos Modules)", f"{KWP:.2f} kWp", f"{B[4]/WP:.3f}", B[4]),
         "Supply of Mounting structure": ("Supply of Mounting structure (Enerack, 7 tables)", "Lot", "Lump sum", B[6]),
         "Supply of String inverters": (None, None, f"{B[5]/2:,.0f}", B[5]),
         "Supply of DC system": (None, None, f"USD {B[7]/WP:.3f}/Wp", B[7]),
